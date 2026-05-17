@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Contributors – Fourier Series Virtual Lab</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+:root{--bg:#f0f4ff;--surface:#fff;--surface2:#e8edf8;--navy:#1a2456;--mid:#2e4db3;--accent:#c0392b;--gold:#b06c0a;--text:#1e2d45;--muted:#5a6a85;--border:#cdd5e8;}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;}
+header{background:var(--surface);border-bottom:3px solid var(--accent);padding:14px 36px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:99;box-shadow:0 2px 12px rgba(26,36,86,.09);}
+.logo-row{display:flex;align-items:center;gap:14px;}
+.logo-badge{width:46px;height:46px;background:var(--surface);border-radius:9px;border:1px solid var(--border);display:grid;place-items:center;overflow:hidden;}
+.logo-badge img{width:100%;height:100%;object-fit:contain;}
+.logo-text .l1{font-family:'Playfair Display',serif;font-size:13px;color:var(--navy);font-weight:700;}
+.logo-text .l2{font-size:10px;color:var(--muted);}
+.back-btn{display:flex;align-items:center;gap:8px;background:rgba(192,57,43,.07);border:1.5px solid rgba(192,57,43,.28);color:var(--accent);padding:8px 16px;border-radius:50px;text-decoration:none;font-size:13px;transition:.2s;}
+.back-btn:hover{background:rgba(192,57,43,.15);}
+.page{max-width:900px;margin:0 auto;padding:44px 28px 70px;}
+.page-title{font-family:'Playfair Display',serif;font-size:38px;color:var(--navy);margin-bottom:6px;}
+.page-title span{color:var(--accent);}
+.divider{width:60px;height:3px;background:var(--accent);border-radius:3px;margin-bottom:36px;}
+.cards{display:flex;flex-wrap:wrap;gap:20px;justify-content:center;margin-bottom:36px;}
+.card{background:var(--surface);border:1.5px solid var(--border);border-radius:16px;padding:26px 20px;text-align:center;width:170px;box-shadow:0 2px 8px rgba(26,36,86,.06);transition:.25s;}
+.card:hover{transform:translateY(-5px);border-color:var(--accent);box-shadow:0 10px 28px rgba(192,57,43,.12);}
+.avatar{width:80px;height:80px;border-radius:50%;object-fit:cover;margin:0 auto 14px;border:2px solid var(--border);background:var(--surface2);display:block;}
+.card h3{font-family:'Playfair Display',serif;font-size:14.5px;color:var(--navy);margin-bottom:5px;}
+.card p{font-size:12px;color:var(--gold);font-weight:600;}
+.section-title{font-family:'Playfair Display',serif;font-size:22px;color:var(--navy);margin-bottom:20px;text-align:center;}
+.guide-wrap{display:flex;justify-content:center;}
+.guide-card{background:var(--surface);border:1.5px solid var(--border);border-left:4px solid var(--accent);border-radius:16px;padding:24px 28px;display:flex;align-items:center;gap:22px;max-width:380px;box-shadow:0 2px 8px rgba(26,36,86,.06);}
+.guide-card .avatar{margin:0;width:76px;height:76px;flex-shrink:0;}
+.guide-card .info h3{font-family:'Playfair Display',serif;font-size:17px;color:var(--navy);margin-bottom:4px;}
+.guide-card .info p{font-size:12.5px;color:var(--gold);font-weight:600;}
+footer{text-align:center;padding:22px;font-size:12px;color:var(--muted);border-top:1.5px solid var(--border);}
+footer span{color:var(--accent);font-weight:500;}
+.guide-card{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:22px;
+  border-radius:16px;
+  background:#fff;
+  box-shadow:0 2px 10px rgba(0,0,0,0.1);
+  width:340px;   /* card bigger */
+}
+
+.avatar{
+  width:90px;
+  height:90px;
+  border-radius:50%;
+  margin-right:18px;
+}
+
+.info h3{
+  font-size:22px;
+  margin:0;
+}
+
+.info p{
+  font-size:16px;
+  margin-top:6px;
+}
+.guide-wrap{
+  display:flex;
+  justify-content:center;
+  flex-wrap:wrap;
+  gap:40px; /* distance increase */
+}
+
+</style>
+
+</head>
+<body>
+<header>
+  <div class="logo-row">
+    <div class="logo-badge"><img src="https://raw.githubusercontent.com/dineshkute90/virtual_lab_LAUC/main/pccoe.png" alt="PCOE" onerror="this.src='https://via.placeholder.com/46x46/1a2456/fff?text=P'"></div>
+    <div class="logo-text"><div class="l1">APPLIED SCIENCES &amp; HUMANITIES</div><div class="l2">Pimpri Chinchwad College of Engineering</div></div>
+  </div>
+  <a href="index.html" class="back-btn"><i class="fas fa-arrow-left"></i> Home</a>
+</header>
+<div class="page">
+  <div class="page-title">Project <span>Contributors</span></div>
+  <div class="divider"></div>
+  <div class="cards">
+    <div class="card"><img class="avatar" src="kashish.jpeg" alt="Kashish Jangid" onerror="this.src='https://via.placeholder.com/80x80/e8edf8/1a2456?text=KJ'"><h3>Kashish Jangid</h3><p>Project Lead</p></div>
+    <div class="card"><img class="avatar" src="Aayusha.jpeg" alt="Aayusha Chalke" onerror="this.src='https://via.placeholder.com/80x80/e8edf8/1a2456?text=AC'"><h3>Aayusha Chalke</h3><p>Project Lead</p></div>
+    <div class="card"><img class="avatar" src="Aryan.jpeg" alt="Aryan Ghate" onerror="this.src='https://via.placeholder.com/80x80/e8edf8/1a2456?text=AG'"><h3>Aryan Ghate</h3><p>Design &amp; Layout</p></div>
+    <div class="card"><img class="avatar" src="sandesh.jpeg" alt="Sandesh Gawade" onerror="this.src='https://via.placeholder.com/80x80/e8edf8/1a2456?text=SG'"><h3>Sandesh Gawade</h3><p>Code &amp; Testing</p></div>
+    <div class="card"><img class="avatar" src="onkar.jpeg" alt="Onkar Jamare" onerror="this.src='https://via.placeholder.com/80x80/e8edf8/1a2456?text=OJ'"><h3>Onkar Jamare</h3><p>Documentation &amp; Research</p></div>
+  </div>
+  <div class="section-title">Guided By</div>
+  <div class="guide-wrap">
+    <div class="guide-card">
+      <img class="avatar" src="nehasharma.jpeg" alt="Neha Sharma" onerror="this.src='https://via.placeholder.com/76x76/e8edf8/b06c0a?text=NS'">
+      <div class="info"><h3>Neha Sharma</h3><p>Project Guide</p></div>
+
+    </div>
+    <div class="guide-card">
+      <img class="avatar" src="dinesh sir.jpg" alt="Dinesh Kute" onerror="this.src='https://via.placeholder.com/76x76/e8edf8/b06c0a?text=NS'">
+      <div class="info"><h3>Dinesh Kute</h3><p>Project Guide</p></div>
+
+    </div>
+
+  </div>
+  
+</div>
+<footer>Virtual Labs &copy; 2025 &nbsp;|&nbsp; <span>Pimpri Chinchwad College of Engineering</span></footer>
+</body>
+</html>

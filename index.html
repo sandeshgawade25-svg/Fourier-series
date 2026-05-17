@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Virtual Lab – Fourier Series</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+:root{
+  --bg:#f0f4ff;--surface:#ffffff;--surface2:#e8edf8;
+  --navy:#1a2456;--mid:#2e4db3;--accent:#c0392b;
+  --gold:#c47d0a;--green:#1e8449;--blue:#1a6bb5;
+  --text:#1e2d45;--muted:#5a6a85;--border:#cdd5e8;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;}
+
+/* HEADER */
+header{background:var(--surface);border-bottom:3px solid var(--accent);
+  padding:14px 40px;display:flex;align-items:center;justify-content:space-between;
+  position:sticky;top:0;z-index:100;box-shadow:0 2px 16px rgba(26,36,86,.1);}
+.logo-row{display:flex;align-items:center;gap:16px;}
+.logo-badge{width:50px;height:50px;background:var(--surface);border-radius:10px;
+  border:1px solid var(--border);display:grid;place-items:center;overflow:hidden;}
+.logo-badge img{width:100%;height:100%;object-fit:contain;}
+.logo-text .l1{font-family:'Playfair Display',serif;font-size:13.5px;color:var(--navy);font-weight:700;}
+.logo-text .l2{font-size:11px;color:var(--muted);margin-top:2px;}
+.user-pill{display:flex;align-items:center;gap:8px;background:var(--surface2);
+  border:1px solid var(--border);padding:8px 16px;border-radius:50px;font-size:13px;color:var(--mid);}
+.user-pill i{color:var(--accent);}
+
+/* HERO */
+.hero{background:linear-gradient(135deg,var(--navy) 0%,var(--mid) 100%);
+  text-align:center;padding:64px 20px 54px;position:relative;overflow:hidden;}
+.hero::before{content:'∫';position:absolute;font-size:340px;font-family:'Playfair Display',serif;
+  color:rgba(255,255,255,.05);top:-50px;left:50%;transform:translateX(-50%);pointer-events:none;line-height:1;}
+.hero h1{font-family:'Playfair Display',serif;font-size:clamp(28px,5vw,50px);color:#fff;line-height:1.15;margin-bottom:12px;}
+.hero h1 span{color:#fbbf24;}
+.hero p{color:rgba(255,255,255,.75);font-size:15.5px;max-width:520px;margin:0 auto;}
+
+/* GRID */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));
+  gap:20px;max-width:1100px;margin:50px auto 60px;padding:0 30px;}
+.card{background:var(--surface);border:1.5px solid var(--border);border-radius:16px;
+  padding:28px 20px 24px;text-align:center;cursor:pointer;
+  transition:transform .22s,box-shadow .22s,border-color .22s;
+  text-decoration:none;color:var(--text);display:block;
+  box-shadow:0 2px 8px rgba(26,36,86,.06);}
+.card:hover{transform:translateY(-5px);border-color:var(--accent);
+  box-shadow:0 10px 32px rgba(192,57,43,.14);}
+.card-icon{width:56px;height:56px;border-radius:14px;background:rgba(192,57,43,.07);
+  display:grid;place-items:center;margin:0 auto 16px;
+  border:1.5px solid rgba(192,57,43,.18);font-size:22px;color:var(--accent);}
+.card h3{font-family:'Playfair Display',serif;font-size:16px;color:var(--navy);margin-bottom:6px;}
+.card p{font-size:12px;color:var(--muted);line-height:1.5;}
+
+footer{text-align:center;padding:22px;font-size:12.5px;color:var(--muted);border-top:1.5px solid var(--border);}
+footer span{color:var(--accent);font-weight:500;}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo-row">
+    <div class="logo-badge"><img src="https://raw.githubusercontent.com/dineshkute90/virtual_lab_LAUC/main/pccoe.png" alt="PCOE" onerror="this.src='https://via.placeholder.com/50x50/1a2456/fff?text=P'"></div>
+    <div class="logo-text"><div class="l1">APPLIED SCIENCES &amp; HUMANITIES</div><div class="l2">Pimpri Chinchwad College of Engineering</div></div>
+  </div>
+  <div class="user-pill"><i class="fas fa-user-circle"></i> Welcome, Student</div>
+</header>
+<section class="hero">
+  <h1>Virtual Lab on<br><span>Fourier Series</span></h1>
+  <p>Engineering Mathematics Experiment — Interactive Learning Platform</p>
+</section>
+<div class="grid">
+  <a href="aim.html" class="card"><div class="card-icon"><i class="fas fa-bullseye"></i></div><h3>Aim</h3><p>Objective of the experiment</p></a>
+  <a href="theory.html" class="card"><div class="card-icon"><i class="fas fa-book"></i></div><h3>Theory</h3><p>Background concepts &amp; definitions</p></a>
+  <a href="formulasheet.html" class="card"><div class="card-icon"><i class="fas fa-superscript"></i></div><h3>Formula Sheet</h3><p>Key integration formulas</p></a>
+  <a href="pretest.html" class="card"><div class="card-icon"><i class="fas fa-pencil-alt"></i></div><h3>Pre Test</h3><p>Assess your knowledge before the experiment</p></a>
+  <a href="topic.html" class="card"><div class="card-icon"><i class="fas fa-wave-square"></i></div><h3>Simulation</h3><p>Step-by-step Fourier solver with graphs</p></a>
+  <a href="posttest.html" class="card"><div class="card-icon"><i class="fas fa-clipboard-check"></i></div><h3>Post Test</h3><p>Fourier Series MCQ after the experiment</p></a>
+  <a href="refernces.html" class="card"><div class="card-icon"><i class="fas fa-book-open"></i></div><h3>References</h3><p>Further reading materials</p></a>
+  <a href="contributors.html" class="card"><div class="card-icon"><i class="fas fa-users"></i></div><h3>Contributors</h3><p>People involved in this project</p></a>
+  <a href="feedback.html" class="card"><div class="card-icon"><i class="fas fa-comment-alt"></i></div><h3>Feedback</h3><p>Share your experience with us</p></a>
+</div>
+<footer>Virtual Labs &copy; 2025 &nbsp;|&nbsp; Applied Sciences &amp; Humanities &nbsp;|&nbsp; <span>Pimpri Chinchwad College of Engineering</span></footer>
+</body>
+</html>

@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Feedback – Fourier Series Virtual Lab</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+:root{--bg:#f0f4ff;--surface:#fff;--surface2:#e8edf8;--navy:#1a2456;--mid:#2e4db3;--accent:#c0392b;--green:#1a7a40;--text:#1e2d45;--muted:#5a6a85;--border:#cdd5e8;}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;}
+header{background:var(--surface);border-bottom:3px solid var(--accent);padding:14px 36px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:99;box-shadow:0 2px 12px rgba(26,36,86,.09);}
+.logo-row{display:flex;align-items:center;gap:14px;}
+.logo-badge{width:46px;height:46px;background:var(--surface);border-radius:9px;border:1px solid var(--border);display:grid;place-items:center;overflow:hidden;}
+.logo-badge img{width:100%;height:100%;object-fit:contain;}
+.logo-text .l1{font-family:'Playfair Display',serif;font-size:13px;color:var(--navy);font-weight:700;}
+.logo-text .l2{font-size:10px;color:var(--muted);}
+.back-btn{display:flex;align-items:center;gap:8px;background:rgba(192,57,43,.07);border:1.5px solid rgba(192,57,43,.28);color:var(--accent);padding:8px 16px;border-radius:50px;text-decoration:none;font-size:13px;transition:.2s;}
+.back-btn:hover{background:rgba(192,57,43,.15);}
+.page{max-width:620px;margin:0 auto;padding:44px 24px 70px;}
+.page-title{font-family:'Playfair Display',serif;font-size:38px;color:var(--navy);margin-bottom:6px;}
+.page-title span{color:var(--accent);}
+.divider{width:60px;height:3px;background:var(--accent);border-radius:3px;margin-bottom:32px;}
+.form-card{background:var(--surface);border:1.5px solid var(--border);border-radius:16px;padding:32px 36px;box-shadow:0 2px 10px rgba(26,36,86,.07);}
+.field{margin-bottom:20px;}
+.field label{display:block;font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.8px;margin-bottom:7px;font-weight:600;}
+.field input,.field textarea,.field select{width:100%;background:var(--surface2);border:1.5px solid var(--border);border-radius:8px;padding:11px 14px;color:var(--text);font-size:15px;font-family:'DM Sans',sans-serif;outline:none;transition:.2s;}
+.field input:focus,.field textarea:focus,.field select:focus{border-color:var(--mid);background:#fff;}
+.field textarea{height:120px;resize:none;}
+.field select option{background:#fff;color:var(--text);}
+.btn-submit{width:100%;background:var(--accent);color:#fff;border:none;border-radius:9px;padding:13px;font-size:16px;font-family:'DM Sans',sans-serif;font-weight:500;cursor:pointer;transition:.2s;margin-top:8px;}
+.btn-submit:hover{background:#a93226;}
+.thankyou{display:none;margin-top:22px;padding:18px;background:rgba(26,122,64,.08);border:1.5px solid rgba(26,122,64,.3);border-radius:10px;text-align:center;color:var(--green);font-size:15px;font-weight:500;}
+footer{text-align:center;padding:22px;font-size:12px;color:var(--muted);border-top:1.5px solid var(--border);margin-top:40px;}
+footer span{color:var(--accent);font-weight:500;}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo-row">
+    <div class="logo-badge"><img src="https://raw.githubusercontent.com/dineshkute90/virtual_lab_LAUC/main/pccoe.png" alt="PCOE" onerror="this.src='https://via.placeholder.com/46x46/1a2456/fff?text=P'"></div>
+    <div class="logo-text"><div class="l1">APPLIED SCIENCES &amp; HUMANITIES</div><div class="l2">Pimpri Chinchwad College of Engineering</div></div>
+  </div>
+  <a href="index.html" class="back-btn"><i class="fas fa-arrow-left"></i> Home</a>
+</header>
+<div class="page">
+  <div class="page-title">Share <span>Feedback</span></div>
+  <div class="divider"></div>
+  <div class="form-card">
+    <form id="feedbackForm" action="https://formspree.io/f/mgoevnad" method="POST">
+      <div class="field"><label>Student Name</label><input type="text" name="name" placeholder="Enter your name" required></div>
+      <div class="field"><label>Class / Department</label><input type="text" name="class" placeholder="Enter your class" required></div>
+      <div class="field"><label>Overall Rating</label>
+        <select name="rating" required><option>Excellent</option><option>Good</option><option>Average</option><option>Poor</option></select>
+      </div>
+      <div class="field"><label>Feedback Message</label><textarea name="feedback" placeholder="Write your feedback here..." required></textarea></div>
+      <button type="submit" class="btn-submit"><i class="fas fa-paper-plane"></i> &nbsp;Submit Feedback</button>
+    </form>
+    <div class="thankyou" id="thankyou"><i class="fas fa-check-circle"></i> &nbsp; Thank you for your valuable feedback!</div>
+  </div>
+</div>
+<footer>Virtual Labs &copy; 2025 &nbsp;|&nbsp; <span>Pimpri Chinchwad College of Engineering</span></footer>
+<script>
+document.getElementById('feedbackForm').addEventListener('submit',function(e){
+  e.preventDefault();
+  fetch(this.action,{method:'POST',body:new FormData(this),headers:{'Accept':'application/json'}})
+  .then(r=>{if(r.ok){this.style.display='none';document.getElementById('thankyou').style.display='block';}});
+});
+</script>
+</body>
+</html>

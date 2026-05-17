@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Formula Sheet – Fourier Series Virtual Lab</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+<style>
+:root{--bg:#f0f4ff;--surface:#ffffff;--surface2:#e8edf8;--navy:#1a2456;--mid:#2e4db3;--accent:#c0392b;--gold:#c47d0a;--text:#1e2d45;--muted:#5a6a85;--border:#cdd5e8;}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;}
+header{background:var(--surface);border-bottom:3px solid var(--accent);padding:14px 36px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:99;box-shadow:0 2px 12px rgba(26,36,86,.09);}
+.logo-row{display:flex;align-items:center;gap:14px;}
+.logo-badge{width:46px;height:46px;background:var(--surface);border-radius:9px;border:1px solid var(--border);display:grid;place-items:center;overflow:hidden;}
+.logo-badge img{width:100%;height:100%;object-fit:contain;}
+.logo-text .l1{font-family:'Playfair Display',serif;font-size:13px;color:var(--navy);font-weight:700;}
+.logo-text .l2{font-size:10px;color:var(--muted);}
+.back-btn{display:flex;align-items:center;gap:8px;background:rgba(192,57,43,.07);border:1.5px solid rgba(192,57,43,.28);color:var(--accent);padding:8px 16px;border-radius:50px;text-decoration:none;font-size:13px;transition:.2s;}
+.back-btn:hover{background:rgba(192,57,43,.15);}
+.page{max-width:880px;margin:0 auto;padding:44px 28px 70px;}
+.page-title{font-family:'Playfair Display',serif;font-size:36px;color:var(--navy);margin-bottom:6px;}
+.page-title span{color:var(--accent);}
+.divider{width:60px;height:3px;background:var(--accent);border-radius:3px;margin-bottom:36px;}
+.formula-card{background:var(--surface);border:1.5px solid var(--border);border-left:4px solid var(--mid);border-radius:12px;padding:22px 26px;margin-bottom:16px;box-shadow:0 2px 8px rgba(26,36,86,.05);transition:.2s;}
+.formula-card:hover{border-left-color:var(--accent);box-shadow:0 4px 16px rgba(192,57,43,.1);}
+.num{font-size:10px;color:var(--mid);text-transform:uppercase;letter-spacing:1px;margin-bottom:10px;font-weight:700;display:flex;align-items:center;gap:8px;}
+.num::after{content:'';flex:1;height:1px;background:var(--border);}
+.formula-body{text-align:center;font-size:16px;color:var(--text);line-height:2.4;}
+.formula-note{font-size:12.5px;color:var(--muted);margin-top:8px;font-style:italic;text-align:center;}
+footer{text-align:center;padding:22px;font-size:12px;color:var(--muted);border-top:1.5px solid var(--border);}
+footer span{color:var(--accent);font-weight:500;}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo-row">
+    <div class="logo-badge"><img src="https://raw.githubusercontent.com/dineshkute90/virtual_lab_LAUC/main/pccoe.png" alt="PCOE" onerror="this.src='https://via.placeholder.com/46x46/1a2456/fff?text=P'"></div>
+    <div class="logo-text"><div class="l1">APPLIED SCIENCES &amp; HUMANITIES</div><div class="l2">Pimpri Chinchwad College of Engineering</div></div>
+  </div>
+  <a href="index.html" class="back-btn"><i class="fas fa-arrow-left"></i> Home</a>
+</header>
+<div class="page">
+  <div class="page-title">Formula <span>Sheet</span></div>
+  <div class="divider"></div>
+
+  <div class="formula-card">
+    <div class="num">Formula 1 — Integration by Parts</div>
+    <div class="formula-body">\(\displaystyle\int u\,v\,dx = u\,v_1 - u'v_2 + u''v_3 - u'''v_4 + \cdots\)</div>
+    <div class="formula-note">Dashes = differentiation; subscripts = repeated integration.</div>
+    <div class="formula-body" style="margin-top:12px;font-size:13.5px;">Example: \(\displaystyle\int(\pi^2-x^2)\cos nx\,dx = (\pi^2-x^2)\frac{\sin nx}{n} - (-2x)\!\left(-\frac{\cos nx}{n^2}\right) + (-2)\!\left(-\frac{\sin nx}{n^3}\right)\)</div>
+  </div>
+
+  <div class="formula-card">
+    <div class="num">Formula 2 — Exponential × Trigonometric</div>
+    <div class="formula-body">
+      \((i)\;\displaystyle\int e^{ax}\sin bx\,dx = \frac{e^{ax}}{a^2+b^2}(a\sin bx - b\cos bx)\)<br>
+      \((ii)\;\displaystyle\int e^{ax}\cos bx\,dx = \frac{e^{ax}}{a^2+b^2}(a\cos bx + b\sin bx)\)
+    </div>
+  </div>
+
+  <div class="formula-card">
+    <div class="num">Formula 3 — Product-to-Sum</div>
+    <div class="formula-body">
+      \((i)\;2\sin A\cos B = \sin(A+B)+\sin(A-B)\)<br>
+      \((ii)\;2\cos A\sin B = \sin(A+B)-\sin(A-B)\)<br>
+      \((iii)\;2\cos A\cos B = \cos(A+B)+\cos(A-B)\)<br>
+      \((iv)\;2\sin A\sin B = \cos(A-B)-\cos(A+B)\)
+    </div>
+  </div>
+
+  <div class="formula-card">
+    <div class="num">Formula 4 — Sum-to-Product</div>
+    <div class="formula-body">
+      \((i)\;\sin A+\sin B = 2\sin\dfrac{A+B}{2}\cos\dfrac{A-B}{2}\)<br>
+      \((ii)\;\sin A-\sin B = 2\cos\dfrac{A+B}{2}\sin\dfrac{A-B}{2}\)<br>
+      \((iii)\;\cos A+\cos B = 2\cos\dfrac{A+B}{2}\cos\dfrac{A-B}{2}\)<br>
+      \((iv)\;\cos A-\cos B = 2\sin\dfrac{A+B}{2}\sin\dfrac{B-A}{2}\)
+    </div>
+  </div>
+
+  <div class="formula-card">
+    <div class="num">Formula 5 — Compound Angle</div>
+    <div class="formula-body">
+      \((i)\;\sin(A\pm B) = \sin A\cos B \pm \cos A\sin B\)<br>
+      \((ii)\;\cos(A\pm B) = \cos A\cos B \mp \sin A\sin B\)
+    </div>
+  </div>
+
+  <div class="formula-card">
+    <div class="num">Formula 6 — Values at Integer Multiples of π</div>
+    <div class="formula-body">
+      \(\sin n\pi = 0,\quad \sin 2n\pi = 0\)<br>
+      \(\cos n\pi = (-1)^n,\quad \cos 2n\pi = 1\)
+    </div>
+    <div class="formula-note">For any integer n.</div>
+  </div>
+
+  <div class="formula-card">
+    <div class="num">Formula 7 — Shifted Values</div>
+    <div class="formula-body">
+      \(\sin(n\pm1)\pi = 0\)<br>
+      \(\cos(n\pm1)\pi = -\cos n\pi\)
+    </div>
+    <div class="formula-note">For any integer n.</div>
+  </div>
+</div>
+<footer>Virtual Labs &copy; 2025 &nbsp;|&nbsp; <span>Pimpri Chinchwad College of Engineering</span></footer>
+</body>
+</html>

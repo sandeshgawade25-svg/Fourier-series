@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Post Test – Fourier Series Virtual Lab</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+<style>
+:root{--bg:#f0f4ff;--surface:#fff;--surface2:#e8edf8;--navy:#1a2456;--mid:#2e4db3;--accent:#c0392b;--gold:#b06c0a;--green:#1a7a40;--text:#1e2d45;--muted:#5a6a85;--border:#cdd5e8;}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;}
+header{background:var(--surface);border-bottom:3px solid var(--accent);padding:14px 36px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:99;box-shadow:0 2px 12px rgba(26,36,86,.09);}
+.logo-row{display:flex;align-items:center;gap:14px;}
+.logo-badge{width:46px;height:46px;background:var(--surface);border-radius:9px;border:1px solid var(--border);display:grid;place-items:center;overflow:hidden;}
+.logo-badge img{width:100%;height:100%;object-fit:contain;}
+.logo-text .l1{font-family:'Playfair Display',serif;font-size:13px;color:var(--navy);font-weight:700;}
+.logo-text .l2{font-size:10px;color:var(--muted);}
+.back-btn{display:flex;align-items:center;gap:8px;background:rgba(192,57,43,.07);border:1.5px solid rgba(192,57,43,.28);color:var(--accent);padding:8px 16px;border-radius:50px;text-decoration:none;font-size:13px;transition:.2s;}
+.back-btn:hover{background:rgba(192,57,43,.15);}
+.page{max-width:900px;margin:0 auto;padding:44px 28px 70px;}
+.page-title{font-family:'Playfair Display',serif;font-size:38px;color:var(--navy);margin-bottom:6px;}
+.page-title span{color:var(--accent);}
+.divider{width:60px;height:3px;background:var(--accent);border-radius:3px;margin-bottom:10px;}
+.subtitle{color:var(--muted);font-size:14px;margin-bottom:34px;}
+.section-label{font-size:11px;color:var(--gold);text-transform:uppercase;letter-spacing:1.2px;font-weight:700;margin:28px 0 12px;display:flex;align-items:center;gap:10px;}
+.section-label::after{content:'';flex:1;height:1.5px;background:rgba(176,108,10,.25);}
+.q-card{background:var(--surface);border:1.5px solid var(--border);border-radius:14px;padding:22px 26px;margin-bottom:14px;box-shadow:0 2px 6px rgba(26,36,86,.05);}
+.q-text{font-size:15px;color:var(--text);margin-bottom:14px;line-height:1.95;}
+.q-text .qnum{color:var(--navy);font-weight:700;margin-right:6px;font-size:15.5px;}
+.option{display:flex;align-items:flex-start;gap:12px;padding:10px 14px;border-radius:8px;margin-bottom:8px;cursor:pointer;border:1.5px solid var(--border);transition:.2s;background:var(--surface2);}
+.option:hover{background:#dde4f5;border-color:rgba(192,57,43,.32);}
+.option input{accent-color:var(--accent);width:16px;height:16px;flex-shrink:0;margin-top:3px;}
+.option label{cursor:pointer;font-size:14px;color:var(--text);line-height:1.85;}
+.option.correct{background:rgba(26,122,64,.1);border-color:var(--green)!important;}
+.option.correct label{color:var(--green);font-weight:500;}
+.option.wrong{background:rgba(192,57,43,.08);border-color:var(--accent)!important;}
+.option.wrong label{color:var(--accent);}
+.submit-row{text-align:center;margin-top:36px;}
+.btn-submit{background:var(--accent);color:#fff;border:none;padding:14px 46px;border-radius:10px;font-size:16px;font-family:'DM Sans',sans-serif;font-weight:500;cursor:pointer;transition:.2s;display:inline-flex;align-items:center;gap:10px;}
+.btn-submit:hover{background:#a93226;}
+.result-panel{display:none;margin-top:28px;border-radius:16px;padding:30px;text-align:center;background:rgba(26,122,64,.07);border:1.5px solid rgba(26,122,64,.28);}
+.result-panel .score{font-family:'Playfair Display',serif;font-size:60px;color:var(--green);line-height:1;}
+.result-panel .out-of{font-size:20px;color:var(--muted);margin-bottom:12px;}
+.result-panel .verdict{font-size:17px;color:var(--navy);font-weight:500;}
+footer{text-align:center;padding:22px;font-size:12px;color:var(--muted);border-top:1.5px solid var(--border);}
+footer span{color:var(--accent);font-weight:500;}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo-row">
+    <div class="logo-badge"><img src="https://raw.githubusercontent.com/dineshkute90/virtual_lab_LAUC/main/pccoe.png" alt="PCOE" onerror="this.src='https://via.placeholder.com/46x46/1a2456/fff?text=P'"></div>
+    <div class="logo-text"><div class="l1">APPLIED SCIENCES &amp; HUMANITIES</div><div class="l2">Pimpri Chinchwad College of Engineering</div></div>
+  </div>
+  <a href="index.html" class="back-btn"><i class="fas fa-arrow-left"></i> Home</a>
+</header>
+<div class="page">
+  <div class="page-title">Fourier Series <span>Post Test</span></div>
+  <div class="divider"></div>
+  <p class="subtitle">13 questions on Fourier Series — Answer all and press Submit to see your score.</p>
+
+  <div class="section-label">Standard Fourier Series</div>
+  <div class="q-card"><div class="q-text"><span class="qnum">Q1.</span>Find the Fourier series of \(f(x)=x^2,\;-\pi &lt; x &lt; \pi\) with \(f(x+2\pi)=f(x)\).</div>
+    <div class="option"><input type="radio" name="q1" id="q1a"><label for="q1a">\(\displaystyle\frac{\pi^2}{3}+4\sum_{n=1}^{\infty}\frac{(-1)^n}{n^2}\cos(nx)\)</label></div>
+    <div class="option"><input type="radio" name="q1" id="q1b"><label for="q1b">\(\displaystyle\frac{\pi^2}{6}+2\sum_{n=1}^{\infty}\frac{(-1)^n}{n^2}\cos(nx)\)</label></div>
+    <div class="option"><input type="radio" name="q1" id="q1c"><label for="q1c">\(\displaystyle\frac{2\pi^2}{3}+\sum_{n=1}^{\infty}\frac{4}{n^2}\cos(nx)\)</label></div>
+    <div class="option"><input type="radio" name="q1" id="q1d"><label for="q1d">\(\displaystyle\frac{\pi^2}{3}+4\sum_{n=1}^{\infty}\frac{1}{n^2}\cos(nx)\)</label></div></div>
+
+  <div class="q-card"><div class="q-text"><span class="qnum">Q2.</span>Find the Fourier series of \(f(x)=x^3,\;-1 &lt; x &lt; 1\) with \(f(x+2)=f(x)\).</div>
+    <div class="option"><input type="radio" name="q2" id="q2a"><label for="q2a">\(\displaystyle\sum_{n=1}^{\infty}(-1)^{n+1}\!\left(\frac{2}{n\pi}-\frac{12}{n^3\pi^3}\right)\sin(n\pi x)\)</label></div>
+    <div class="option"><input type="radio" name="q2" id="q2b"><label for="q2b">\(\displaystyle\sum_{n=1}^{\infty}(-1)^{n}\frac{2}{n\pi}\sin(n\pi x)\)</label></div>
+    <div class="option"><input type="radio" name="q2" id="q2c"><label for="q2c">\(\displaystyle\sum_{n=1}^{\infty}\frac{6}{n^3\pi^3}(-1)^n\sin(n\pi x)\)</label></div>
+    <div class="option"><input type="radio" name="q2" id="q2d"><label for="q2d">\(\displaystyle\sum_{n=1}^{\infty}\frac{2}{n\pi}\sin(n\pi x)\)</label></div></div>
+
+  <div class="q-card"><div class="q-text"><span class="qnum">Q3.</span>Find the Fourier series of \(f(x)=2-x,\;0 &lt; x &lt; 2\) with \(f(x+2)=f(x)\).</div>
+    <div class="option"><input type="radio" name="q3" id="q3a"><label for="q3a">\(\displaystyle 1+\sum_{n=1}^{\infty}\frac{2}{n\pi}\sin(n\pi x)\)</label></div>
+    <div class="option"><input type="radio" name="q3" id="q3b"><label for="q3b">\(\displaystyle 1+\sum_{n=1}^{\infty}\frac{2}{n\pi}\cos(n\pi x)\)</label></div>
+    <div class="option"><input type="radio" name="q3" id="q3c"><label for="q3c">\(\displaystyle 2+\sum_{n=1}^{\infty}\frac{1}{n\pi}\sin(n\pi x)\)</label></div>
+    <div class="option"><input type="radio" name="q3" id="q3d"><label for="q3d">\(\displaystyle 1+\sum_{n=1}^{\infty}\frac{(-1)^n}{n\pi}\sin(n\pi x)\)</label></div></div>
+
+  <div class="q-card"><div class="q-text"><span class="qnum">Q4.</span>Find the Fourier series of \(f(x)=\pi^2-x^2,\;-\pi &lt; x &lt; \pi\) with \(f(x+2\pi)=f(x)\).</div>
+    <div class="option"><input type="radio" name="q4" id="q4a"><label for="q4a">\(\displaystyle\frac{2\pi^2}{3}-4\sum_{n=1}^{\infty}\frac{(-1)^n}{n^2}\cos(nx)\)</label></div>
+    <div class="option"><input type="radio" name="q4" id="q4b"><label for="q4b">\(\displaystyle\frac{\pi^2}{3}+4\sum_{n=1}^{\infty}\frac{(-1)^n}{n^2}\cos(nx)\)</label></div>
+    <div class="option"><input type="radio" name="q4" id="q4c"><label for="q4c">\(\displaystyle\frac{2\pi^2}{3}+4\sum_{n=1}^{\infty}\frac{1}{n^2}\cos(nx)\)</label></div>
+    <div class="option"><input type="radio" name="q4" id="q4d"><label for="q4d">\(\displaystyle\frac{2\pi^2}{3}-4\sum_{n=1}^{\infty}\frac{1}{n^2}\cos(nx)\)</label></div></div>
+
+  <div class="q-card"><div class="q-text"><span class="qnum">Q5.</span>Find the Fourier series of \(f(x)=2x^2-1,\;-1\le x\le 1\) with \(f(x+2)=f(x)\).</div>
+    <div class="option"><input type="radio" name="q5" id="q5a"><label for="q5a">\(\displaystyle-\frac{1}{3}+\sum_{n=1}^{\infty}\frac{8(-1)^n}{n^2\pi^2}\cos(n\pi x)\)</label></div>
+    <div class="option"><input type="radio" name="q5" id="q5b"><label for="q5b">\(\displaystyle\frac{1}{3}+\sum_{n=1}^{\infty}\frac{4(-1)^n}{n^2\pi^2}\cos(n\pi x)\)</label></div>
+    <div class="option"><input type="radio" name="q5" id="q5c"><label for="q5c">\(\displaystyle-\frac{1}{3}+\sum_{n=1}^{\infty}\frac{8}{n^2\pi^2}\cos(n\pi x)\)</label></div>
+    <div class="option"><input type="radio" name="q5" id="q5d"><label for="q5d">\(\displaystyle\frac{2}{3}+\sum_{n=1}^{\infty}\frac{8(-1)^n}{n^2\pi^2}\sin(n\pi x)\)</label></div></div>
+
+  <div class="section-label">Piecewise &amp; Special Functions</div>
+  <div class="q-card"><div class="q-text"><span class="qnum">Q6.</span>Find the Fourier series of \(\displaystyle f(x)=\begin{cases}x, & 0 &lt; x \le \pi\\0, & \pi &lt; x \le 2\pi\end{cases}\) with \(f(x+2\pi)=f(x)\).</div>
+    <div class="option"><input type="radio" name="q6" id="q6a"><label for="q6a">\(\displaystyle\frac{\pi}{4}+\sum_{k=0}^{\infty}\frac{-2}{\pi(2k+1)^2}\cos((2k+1)x)+\sum_{n=1}^{\infty}\frac{(-1)^{n+1}}{n}\sin(nx)\)</label></div>
+    <div class="option"><input type="radio" name="q6" id="q6b"><label for="q6b">\(\displaystyle\frac{\pi}{2}+\sum_{n=1}^{\infty}\frac{1}{n}\sin(nx)\)</label></div>
+    <div class="option"><input type="radio" name="q6" id="q6c"><label for="q6c">\(\displaystyle\frac{\pi}{4}+\sum_{n=1}^{\infty}\frac{(-1)^n-1}{\pi n^2}\cos(nx)+\sum_{n=1}^{\infty}\frac{(-1)^{n+1}}{n}\sin(nx)\)</label></div>
+    <div class="option"><input type="radio" name="q6" id="q6d"><label for="q6d">\(\displaystyle\frac{\pi}{2}+\sum_{n=1}^{\infty}\frac{(-1)^n}{n}\sin(nx)\)</label></div></div>
+
+  <div class="q-card"><div class="q-text"><span class="qnum">Q7.</span>For \(f(x)=4-x^3,\;-\pi &lt; x &lt; \pi\), calculate \(a_0\).</div>
+    <div class="option"><input type="radio" name="q7" id="q7a"><label for="q7a">\(a_0=8\)</label></div>
+    <div class="option"><input type="radio" name="q7" id="q7b"><label for="q7b">\(a_0=4\pi\)</label></div>
+    <div class="option"><input type="radio" name="q7" id="q7c"><label for="q7c">\(a_0=0\)</label></div>
+    <div class="option"><input type="radio" name="q7" id="q7d"><label for="q7d">\(a_0=2\pi\)</label></div></div>
+
+  <div class="q-card"><div class="q-text"><span class="qnum">Q8.</span>Find the Fourier cosine series (half-range) of \(f(x)=x,\;0 &lt; x &lt; L\).</div>
+    <div class="option"><input type="radio" name="q8" id="q8a"><label for="q8a">\(\displaystyle\frac{L}{2}-\frac{4L}{\pi^2}\sum_{n=1}^{\infty}\frac{1}{(2n-1)^2}\cos\!\left(\frac{(2n-1)\pi x}{L}\right)\)</label></div>
+    <div class="option"><input type="radio" name="q8" id="q8b"><label for="q8b">\(\displaystyle\frac{L}{2}+\frac{4L}{\pi^2}\sum_{n=1}^{\infty}\frac{(-1)^n}{n^2}\cos\!\left(\frac{n\pi x}{L}\right)\)</label></div>
+    <div class="option"><input type="radio" name="q8" id="q8c"><label for="q8c">\(\displaystyle\frac{L}{2}+\frac{2L}{\pi}\sum_{n=1}^{\infty}\frac{1}{n}\sin\!\left(\frac{n\pi x}{L}\right)\)</label></div>
+    <div class="option"><input type="radio" name="q8" id="q8d"><label for="q8d">\(\displaystyle\frac{L}{2}-\frac{4L}{\pi}\sum_{n=1}^{\infty}\frac{1}{n}\sin\!\left(\frac{n\pi x}{L}\right)\)</label></div></div>
+
+  <div class="section-label">Classic Waveforms &amp; Properties</div>
+  <div class="q-card"><div class="q-text"><span class="qnum">Q9.</span>The Fourier series of the square wave \(\displaystyle f(x)=\begin{cases}1,&0&lt;x&lt;\pi\\-1,&-\pi&lt;x&lt;0\end{cases}\) (period \(2\pi\)) is:</div>
+    <div class="option"><input type="radio" name="q9" id="q9a"><label for="q9a">\(\displaystyle\frac{4}{\pi}\sum_{n=1}^{\infty}\frac{1}{2n-1}\sin((2n-1)x)\)</label></div>
+    <div class="option"><input type="radio" name="q9" id="q9b"><label for="q9b">\(\displaystyle\frac{4}{\pi}\sum_{n=1}^{\infty}\frac{1}{n}\sin(nx)\)</label></div>
+    <div class="option"><input type="radio" name="q9" id="q9c"><label for="q9c">\(\displaystyle\frac{2}{\pi}\sum_{n=1}^{\infty}\frac{(-1)^n}{n}\cos(nx)\)</label></div>
+    <div class="option"><input type="radio" name="q9" id="q9d"><label for="q9d">\(\displaystyle\frac{4}{\pi}\sum_{n=1}^{\infty}\frac{1}{2n-1}\cos((2n-1)x)\)</label></div></div>
+
+  <div class="q-card"><div class="q-text"><span class="qnum">Q10.</span>The Fourier series of \(f(x)=|x|,\;-\pi &lt; x &lt; \pi\) (periodic) is:</div>
+    <div class="option"><input type="radio" name="q10" id="q10a"><label for="q10a">\(\displaystyle\frac{\pi}{2}-\frac{4}{\pi}\sum_{n=1}^{\infty}\frac{\cos((2n-1)x)}{(2n-1)^2}\)</label></div>
+    <div class="option"><input type="radio" name="q10" id="q10b"><label for="q10b">\(\displaystyle\frac{\pi}{2}+\frac{4}{\pi}\sum_{n=1}^{\infty}\frac{\cos(nx)}{n^2}\)</label></div>
+    <div class="option"><input type="radio" name="q10" id="q10c"><label for="q10c">\(\displaystyle\frac{\pi}{2}-\frac{2}{\pi}\sum_{n=1}^{\infty}\frac{\sin(nx)}{n}\)</label></div>
+    <div class="option"><input type="radio" name="q10" id="q10d"><label for="q10d">\(\displaystyle\frac{\pi}{2}+\frac{2}{\pi}\sum_{n=1}^{\infty}\frac{\sin((2n-1)x)}{2n-1}\)</label></div></div>
+
+  <div class="section-label">Parseval's Identity &amp; Theory</div>
+  <div class="q-card"><div class="q-text"><span class="qnum">Q11.</span>Using Parseval's identity for \(f(x)=x^2\) on \((-\pi,\pi)\), find \(\displaystyle\sum_{n=1}^{\infty}\frac{1}{n^4}\).</div>
+    <div class="option"><input type="radio" name="q11" id="q11a"><label for="q11a">\(\dfrac{\pi^4}{90}\)</label></div>
+    <div class="option"><input type="radio" name="q11" id="q11b"><label for="q11b">\(\dfrac{\pi^4}{96}\)</label></div>
+    <div class="option"><input type="radio" name="q11" id="q11c"><label for="q11c">\(\dfrac{\pi^2}{6}\)</label></div>
+    <div class="option"><input type="radio" name="q11" id="q11d"><label for="q11d">\(\dfrac{\pi^4}{45}\)</label></div></div>
+
+  <div class="q-card"><div class="q-text"><span class="qnum">Q12.</span>The Fourier series of an <b>even</b> function contains only:</div>
+    <div class="option"><input type="radio" name="q12" id="q12a"><label for="q12a">Cosine terms and constant term</label></div>
+    <div class="option"><input type="radio" name="q12" id="q12b"><label for="q12b">Sine terms only</label></div>
+    <div class="option"><input type="radio" name="q12" id="q12c"><label for="q12c">Both sine and cosine terms</label></div>
+    <div class="option"><input type="radio" name="q12" id="q12d"><label for="q12d">Only constant term</label></div></div>
+
+  <div class="q-card"><div class="q-text"><span class="qnum">Q13.</span>The Fourier series of \(f(x)=\cosh(ax),\;-\pi &lt; x &lt; \pi\) (periodic) is:</div>
+    <div class="option"><input type="radio" name="q13" id="q13a"><label for="q13a">\(\displaystyle\frac{\sinh(a\pi)}{a\pi}+\frac{2a\sinh(a\pi)}{\pi}\sum_{n=1}^{\infty}\frac{(-1)^n}{a^2+n^2}\cos(nx)\)</label></div>
+    <div class="option"><input type="radio" name="q13" id="q13b"><label for="q13b">\(\displaystyle\frac{\sinh(a\pi)}{a\pi}+\frac{2a\sinh(a\pi)}{\pi}\sum_{n=1}^{\infty}\frac{(-1)^n}{a^2+n^2}\sin(nx)\)</label></div>
+    <div class="option"><input type="radio" name="q13" id="q13c"><label for="q13c">\(\displaystyle\frac{\cosh(a\pi)}{a\pi}+\sum_{n=1}^{\infty}\frac{2a}{a^2+n^2}\cos(nx)\)</label></div>
+    <div class="option"><input type="radio" name="q13" id="q13d"><label for="q13d">\(\displaystyle\frac{\sinh(a\pi)}{\pi}\sum_{n=1}^{\infty}\frac{(-1)^n}{n^2}\cos(nx)\)</label></div></div>
+
+  <div class="submit-row">
+    <button class="btn-submit" onclick="submitTest()"><i class="fas fa-paper-plane"></i> Submit Test</button>
+  </div>
+  <div class="result-panel" id="resultPanel">
+    <div class="score" id="scoreNum">—</div>
+    <div class="out-of">out of 13</div>
+    <div class="verdict" id="verdict"></div>
+  </div>
+</div>
+<footer>Virtual Labs &copy; 2025 &nbsp;|&nbsp; <span>Pimpri Chinchwad College of Engineering</span></footer>
+<script>
+const answers={q1:'a',q2:'a',q3:'a',q4:'a',q5:'a',q6:'a',q7:'a',q8:'a',q9:'a',q10:'a',q11:'a',q12:'a',q13:'a'};
+function submitTest(){
+  let score=0;
+  for(const[q,correct]of Object.entries(answers)){
+    document.querySelectorAll(`input[name="${q}"]`).forEach(o=>{
+      const div=o.closest('.option'),sfx=o.id.replace(q,'');
+      if(sfx===correct){div.classList.add('correct');if(o.checked)score++;}
+      else if(o.checked)div.classList.add('wrong');
+      o.disabled=true;
+    });
+  }
+  document.getElementById('scoreNum').textContent=score;
+  document.getElementById('verdict').textContent=score>=11?'🎉 Excellent — Outstanding grasp of Fourier Series!':score>=7?'👍 Good — Review the topics you found difficult.':'📖 Needs improvement — Revisit the theory and simulation.';
+  const p=document.getElementById('resultPanel');p.style.display='block';p.scrollIntoView({behavior:'smooth'});
+}
+</script>
+</body>
+</html>

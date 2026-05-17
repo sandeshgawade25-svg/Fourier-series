@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Fourier Series Simulation – Virtual Lab</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjs/11.8.0/math.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+<style>
+:root{
+  --bg:#f0f4ff;--surface:#ffffff;--surface2:#e8edf8;--surface3:#dde4f5;
+  --navy:#1a2456;--mid:#2e4db3;--accent:#c0392b;
+  --gold:#c47d0a;--green:#1e8449;--blue:#1a6bb5;
+  --text:#1e2d45;--muted:#5a6a85;--border:#cdd5e8;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;}
+
+/* HEADER */
+header{background:var(--surface);border-bottom:3px solid var(--accent);padding:14px 36px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:99;box-shadow:0 2px 12px rgba(26,36,86,.09);}
+.logo-row{display:flex;align-items:center;gap:14px;}
+.logo-badge{width:46px;height:46px;background:var(--surface);border-radius:9px;border:1px solid var(--border);display:grid;place-items:center;overflow:hidden;}
+.logo-badge img{width:100%;height:100%;object-fit:contain;}
+.logo-text .l1{font-family:'Playfair Display',serif;font-size:13px;color:var(--navy);font-weight:700;}
+.logo-text .l2{font-size:10px;color:var(--muted);}
+.back-btn{display:flex;align-items:center;gap:8px;background:rgba(192,57,43,.07);border:1.5px solid rgba(192,57,43,.28);color:var(--accent);padding:8px 16px;border-radius:50px;text-decoration:none;font-size:13px;transition:.2s;}
+.back-btn:hover{background:rgba(192,57,43,.15);}
+
+/* PAGE */
+.page{max-width:980px;margin:0 auto;padding:40px 28px 80px;}
+.page-title{font-family:'Playfair Display',serif;font-size:36px;color:var(--navy);margin-bottom:6px;}
+.page-title span{color:var(--accent);}
+.divider{width:60px;height:3px;background:var(--accent);border-radius:3px;margin-bottom:10px;}
+.subtitle{color:var(--muted);font-size:14px;margin-bottom:32px;}
+
+/* INPUT PANEL */
+.input-panel{background:var(--surface);border:1.5px solid var(--border);border-radius:16px;padding:28px 32px;margin-bottom:28px;box-shadow:0 2px 10px rgba(26,36,86,.07);}
+.panel-title{font-family:'Playfair Display',serif;font-size:17px;color:var(--navy);display:flex;align-items:center;gap:10px;margin-bottom:20px;}
+.panel-title i{color:var(--accent);}
+.form-grid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:16px;margin-bottom:20px;}
+@media(max-width:620px){.form-grid{grid-template-columns:1fr;}}
+.field label{display:block;font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.8px;margin-bottom:6px;font-weight:600;}
+.field input{width:100%;background:var(--surface2);border:1.5px solid var(--border);border-radius:8px;padding:10px 14px;color:var(--text);font-size:15px;font-family:'DM Sans',sans-serif;outline:none;transition:.2s;}
+.field input:focus{border-color:var(--mid);background:#fff;}
+.btn-row{display:flex;gap:12px;flex-wrap:wrap;}
+.btn{padding:11px 22px;border:none;border-radius:9px;font-size:14px;font-family:'DM Sans',sans-serif;cursor:pointer;font-weight:500;transition:.2s;display:inline-flex;align-items:center;gap:8px;}
+.btn-primary{background:var(--accent);color:#fff;}
+.btn-primary:hover{background:#a93226;transform:translateY(-1px);}
+.btn-outline{background:transparent;border:1.5px solid rgba(192,57,43,.35);color:var(--accent);}
+.btn-outline:hover{background:rgba(192,57,43,.08);}
+.btn-verify{background:rgba(30,132,73,.1);border:1.5px solid rgba(30,132,73,.35);color:var(--green);}
+.btn-verify:hover{background:rgba(30,132,73,.2);}
+#errorMsg{color:var(--accent);font-size:13px;margin-top:12px;display:none;}
+
+/* PROGRESS */
+#stepArea{display:none;}
+.progress-wrap{display:flex;align-items:flex-start;gap:0;margin-bottom:28px;overflow-x:auto;padding-bottom:6px;}
+.sdot{display:flex;flex-direction:column;align-items:center;gap:5px;min-width:80px;position:relative;flex:1;}
+.sdot:not(:last-child)::after{content:'';position:absolute;top:14px;left:calc(50%+15px);width:calc(100% - 30px);height:2px;background:var(--border);}
+.sdot.done::after{background:var(--green);}
+.dot{width:28px;height:28px;border-radius:50%;background:var(--surface2);border:2px solid var(--border);display:grid;place-items:center;font-size:11px;font-weight:600;transition:.3s;flex-shrink:0;color:var(--muted);}
+.sdot.active .dot{background:var(--accent);border-color:var(--accent);color:#fff;box-shadow:0 0 12px rgba(192,57,43,.3);}
+.sdot.done .dot{background:rgba(30,132,73,.12);border-color:var(--green);color:var(--green);}
+.dlabel{font-size:9.5px;color:var(--muted);white-space:nowrap;text-align:center;}
+.sdot.active .dlabel{color:var(--accent);font-weight:600;}
+.sdot.done .dlabel{color:var(--green);}
+
+/* STEP CARD */
+.step-card{background:var(--surface);border:1.5px solid var(--border);border-radius:16px;padding:28px 30px;margin-bottom:16px;box-shadow:0 2px 10px rgba(26,36,86,.07);animation:fadeUp .32s ease;}
+@keyframes fadeUp{from{opacity:0;transform:translateY(12px);}to{opacity:1;transform:translateY(0);}}
+.step-tag{font-size:10px;color:var(--accent);text-transform:uppercase;letter-spacing:1.2px;margin-bottom:8px;font-weight:700;}
+.step-card h4{font-family:'Playfair Display',serif;font-size:21px;color:var(--navy);margin-bottom:18px;}
+.expl{color:#3a4a65;font-size:14.5px;line-height:1.85;margin-bottom:14px;}
+.expl b{color:var(--navy);}
+
+/* FORMULA BOX */
+.formula-box{background:var(--surface2);border:1.5px solid var(--border);border-left:4px solid var(--gold);border-radius:12px;padding:18px 24px;margin-bottom:14px;}
+.fb-label{font-size:10px;color:var(--gold);text-transform:uppercase;letter-spacing:1px;margin-bottom:10px;display:flex;align-items:center;gap:6px;font-weight:700;}
+.formula-body{text-align:center;font-size:16px;color:var(--text);line-height:2.4;}
+.formula-body .sub-line{font-size:13px;color:var(--muted);margin-top:8px;}
+
+/* ANSWER BOX */
+.answer-box{background:#eef4ff;border:1.5px solid #b8cef5;border-left:4px solid var(--blue);border-radius:12px;padding:20px 24px;margin-top:4px;}
+.ab-label{font-size:10px;color:var(--blue);text-transform:uppercase;letter-spacing:1px;margin-bottom:12px;display:flex;align-items:center;gap:6px;font-weight:700;}
+.answer-row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;}
+.ans-prefix{font-size:15px;color:var(--navy);white-space:nowrap;font-weight:600;}
+.ans-input{flex:1;min-width:160px;background:#fff;border:1.5px solid #b8cef5;border-radius:8px;padding:10px 14px;color:var(--text);font-size:15px;font-family:'DM Sans',sans-serif;outline:none;transition:.2s;}
+.ans-input:focus{border-color:var(--blue);}
+.ans-hint{font-size:12px;color:var(--muted);margin-top:8px;font-style:italic;}
+.ans-hint code{background:var(--surface3);padding:1px 5px;border-radius:4px;font-style:normal;color:var(--navy);}
+
+/* VERIFY RESULT */
+.verify-result{margin-top:12px;border-radius:10px;padding:13px 18px;display:none;font-size:14px;line-height:1.8;}
+.verify-result.correct{background:rgba(30,132,73,.08);border:1.5px solid rgba(30,132,73,.3);}
+.verify-result.wrong{background:rgba(192,57,43,.06);border:1.5px solid rgba(192,57,43,.25);}
+.vr-icon{font-size:16px;margin-right:6px;}
+.ca-val{background:rgba(30,132,73,.08);border:1.5px solid rgba(30,132,73,.22);border-radius:6px;padding:9px 14px;margin-top:8px;text-align:center;font-size:15px;color:var(--green);font-weight:600;}
+
+/* BADGES */
+.zero-badge{display:inline-flex;align-items:center;gap:8px;background:var(--surface2);border:1.5px solid var(--border);border-radius:8px;padding:12px 20px;font-size:15px;color:var(--muted);margin:10px 0;}
+.sym-badge{display:inline-flex;align-items:center;gap:6px;background:#eef4ff;border:1.5px solid #b8cef5;border-radius:20px;padding:6px 14px;font-size:13px;color:var(--blue);margin-bottom:14px;font-weight:500;}
+
+/* FINAL SERIES */
+.series-block{background:#fff8f0;border:1.5px solid #f0cfa0;border-left:4px solid var(--gold);border-radius:14px;padding:24px 28px;margin-top:6px;}
+.sb-label{font-size:10px;color:var(--gold);text-transform:uppercase;letter-spacing:1px;margin-bottom:14px;font-weight:700;}
+.deriv-line{font-size:15px;color:#3a4a65;margin:10px 0;line-height:2.2;}
+.series-final{background:#fff3f3;border:1.5px solid #f0b8b8;border-radius:10px;padding:18px 22px;text-align:center;margin-top:14px;}
+.sf-label{font-size:10px;color:var(--accent);letter-spacing:1px;margin-bottom:8px;text-transform:uppercase;font-weight:700;}
+
+/* NAV */
+.nav-btns{display:flex;gap:12px;margin-top:20px;}
+
+/* GRAPH */
+#graphSection{background:var(--surface);border:1.5px solid var(--border);border-radius:16px;padding:26px 30px;margin-top:14px;display:none;box-shadow:0 2px 10px rgba(26,36,86,.07);}
+.graph-title{font-family:'Playfair Display',serif;font-size:19px;color:var(--navy);margin-bottom:6px;}
+.graph-desc{color:var(--muted);font-size:13px;margin-bottom:16px;line-height:1.7;}
+.terms-row{display:flex;align-items:center;gap:14px;margin-bottom:16px;flex-wrap:wrap;}
+.terms-row label{font-size:13px;color:var(--muted);}
+#termsRange{accent-color:var(--accent);width:160px;cursor:pointer;}
+#termsVal{font-weight:700;color:var(--accent);min-width:22px;}
+canvas#fourierChart{border-radius:10px;background:#fafbff;}
+
+footer{text-align:center;padding:22px;font-size:12px;color:var(--muted);border-top:1.5px solid var(--border);}
+footer span{color:var(--accent);font-weight:500;}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo-row">
+    <div class="logo-badge"><img src="https://raw.githubusercontent.com/dineshkute90/virtual_lab_LAUC/main/pccoe.png" alt="PCOE" onerror="this.src='https://via.placeholder.com/46x46/1a2456/fff?text=P'"></div>
+    <div class="logo-text"><div class="l1">APPLIED SCIENCES &amp; HUMANITIES</div><div class="l2">Pimpri Chinchwad College of Engineering</div></div>
+  </div>
+  <a href="index.html" class="back-btn"><i class="fas fa-arrow-left"></i> Home</a>
+</header>
+
+<div class="page">
+  <div class="page-title">Fourier Series <span>Simulation</span></div>
+  <div class="divider"></div>
+  <p class="subtitle">Enter your function and limits. Work through each coefficient step by step — compute, enter your answer, and verify before moving on.</p>
+
+  <div class="input-panel">
+    <div class="panel-title"><i class="fas fa-calculator"></i> Enter Function Details</div>
+    <div class="form-grid">
+      <div class="field"><label>f(x)</label><input id="funcInput" value="pi^2 - x^2" placeholder="e.g. x, x^2, pi^2 - x^2"></div>
+      <div class="field"><label>Lower Limit (a)</label><input id="l1" value="-pi" placeholder="-pi"></div>
+      <div class="field"><label>Upper Limit (b)</label><input id="l2" value="pi" placeholder="pi"></div>
+    </div>
+    <div class="btn-row">
+      <button class="btn btn-primary" onclick="startSolver()"><i class="fas fa-play"></i> Solve Step by Step</button>
+      <button class="btn btn-outline" onclick="resetAll()"><i class="fas fa-redo"></i> Reset</button>
+    </div>
+    <div id="errorMsg"></div>
+  </div>
+
+  <div id="stepArea">
+    <div class="progress-wrap" id="stepProgress"></div>
+    <div id="stepContent"></div>
+    <div class="nav-btns">
+      <button class="btn btn-outline" id="btnPrev" onclick="prevStep()" style="display:none"><i class="fas fa-arrow-left"></i> Previous</button>
+      <button class="btn btn-primary" id="btnNext" onclick="nextStep()"><i class="fas fa-arrow-right"></i> Next Step</button>
+    </div>
+  </div>
+
+  <div id="graphSection">
+    <div class="graph-title"><i class="fas fa-wave-square" style="color:var(--accent);margin-right:8px;"></i>Graphical Representation</div>
+    <p class="graph-desc">
+      <b style="color:var(--gold)">Orange</b> = original f(x) &nbsp;|&nbsp; <b style="color:var(--blue)">Blue dashed</b> = Fourier approximation<br>
+      Drag the slider to add more terms and watch the series converge to f(x).
+    </p>
+    <div class="terms-row">
+      <label>Terms (N):</label>
+      <input type="range" id="termsRange" min="1" max="30" value="5" oninput="updateTerms(this.value)">
+      <span id="termsVal">5</span>
+    </div>
+    <canvas id="fourierChart" height="130"></canvas>
+  </div>
+</div>
+
+<footer>Virtual Labs &copy; 2025 &nbsp;|&nbsp; <span>Pimpri Chinchwad College of Engineering</span></footer>
+
+<script>
+const PI = Math.PI;
+let chartInst = null;
+let currentStep = 0;
+const TOTAL_STEPS = 6;
+const STEP_LABELS = ['Setup','a₀','aₙ','bₙ','Series','Graph'];
+let C = {};
+
+function evalF(exprC,x){ return exprC.evaluate({x,pi:PI,e:Math.E}); }
+function integrate(fn,a,b,n=4000){
+  const h=(b-a)/n; let s=0;
+  for(let i=0;i<=n;i++) s+=(i===0||i===n?0.5:1)*fn(a+i*h);
+  return s*h;
+}
+function checkSym(exprC,a,b){
+  if(Math.abs(a+b)>1e-9) return {ev:false,od:false};
+  const pts=[0.41,1.13,1.79,2.33,2.97]; let ev=true,od=true;
+  for(const t of pts){
+    const fp=evalF(exprC,t), fm=evalF(exprC,-t);
+    if(Math.abs(fp-fm)>1e-6) ev=false;
+    if(Math.abs(fp+fm)>1e-6) od=false;
+  }
+  return {ev,od};
+}
+function fD(v,d=5){ return Math.abs(v)<1e-8?'0':parseFloat(v.toFixed(d)).toString(); }
+function ts(el){ if(window.MathJax) MathJax.typesetPromise([el]).catch(()=>{}); }
+
+function startSolver(){
+  const fStr=document.getElementById('funcInput').value.trim();
+  const l1s=document.getElementById('l1').value.trim();
+  const l2s=document.getElementById('l2').value.trim();
+  const err=document.getElementById('errorMsg'); err.style.display='none';
+  let exprC,a,b;
+  try{
+    exprC=math.compile(fStr);
+    a=math.evaluate(l1s.replace(/pi/g,'3.14159265358979'));
+    b=math.evaluate(l2s.replace(/pi/g,'3.14159265358979'));
+  }catch(e){err.textContent='Parse error: '+e.message;err.style.display='block';return;}
+  if(b<=a){err.textContent='Upper limit must be greater than lower limit.';err.style.display='block';return;}
+  const L=(b-a)/2; const sym=checkSym(exprC,a,b);
+  const a0_v=(1/L)*integrate(x=>evalF(exprC,x),a,b);
+  const an=[],bn=[];
+  for(let n=1;n<=15;n++){
+    an.push((1/L)*integrate(x=>evalF(exprC,x)*Math.cos(n*PI*x/L),a,b));
+    bn.push((1/L)*integrate(x=>evalF(exprC,x)*Math.sin(n*PI*x/L),a,b));
+  }
+  const Ltex=Math.abs(L-PI)<0.001?'\\pi':Math.abs(L-PI/2)<0.001?'\\frac{\\pi}{2}':fD(L);
+  C={fStr,a,b,L,afmt:l1s,bfmt:l2s,Ltex,a0_v,an,bn,exprC,sym};
+  currentStep=0;
+  document.getElementById('stepArea').style.display='block';
+  document.getElementById('graphSection').style.display='none';
+  renderProg(); renderStep();
+}
+
+function renderProg(){
+  document.getElementById('stepProgress').innerHTML=
+    STEP_LABELS.map((l,i)=>`<div class="sdot ${i<currentStep?'done':i===currentStep?'active':''}">
+      <div class="dot">${i<currentStep?'✓':(i+1)}</div>
+      <div class="dlabel">${l}</div></div>`).join('');
+}
+
+function renderStep(){
+  const c=document.getElementById('stepContent');
+  c.innerHTML=buildHTML(currentStep);
+  document.getElementById('btnPrev').style.display=currentStep===0?'none':'inline-flex';
+  const nb=document.getElementById('btnNext');
+  if(currentStep===TOTAL_STEPS-1){nb.innerHTML='<i class="fas fa-chart-line"></i> Show Graph';nb.onclick=showGraph;}
+  else{nb.innerHTML='<i class="fas fa-arrow-right"></i> Next Step';nb.onclick=nextStep;}
+  setTimeout(()=>ts(c),90);
+}
+
+function buildHTML(s){
+  const {fStr,afmt,bfmt,Ltex,a0_v,an,bn,sym}=C;
+  if(s===0){
+    const symNote=sym.ev
+      ?`<div class="sym-badge"><i class="fas fa-balance-scale"></i>&nbsp;f(x) is <b>Even</b> — the series will contain only cosine terms (b<sub>n</sub> = 0)</div>`
+      :sym.od
+      ?`<div class="sym-badge"><i class="fas fa-balance-scale-right"></i>&nbsp;f(x) is <b>Odd</b> — the series will contain only sine terms (a<sub>0</sub> = 0, a<sub>n</sub> = 0)</div>`
+      :`<div class="sym-badge"><i class="fas fa-info-circle"></i>&nbsp;f(x) is <b>neither even nor odd</b> — all coefficients may be non-zero</div>`;
+    return `<div class="step-card"><div class="step-tag">Step 1 of 6</div><h4>Setup — Function &amp; Interval</h4>
+      <div class="expl">Given &nbsp;<b>f(x) = ${fStr}</b>&nbsp; on &nbsp;<b>[${afmt}, ${bfmt}]</b></div>
+      <div class="formula-box"><div class="fb-label"><i class="fas fa-ruler"></i> Half-period L</div>
+        <div class="formula-body">\\(\\displaystyle L = \\frac{b-a}{2} = \\frac{${bfmt}-(${afmt})}{2} = ${Ltex}\\)</div></div>
+      ${symNote}
+      <div class="formula-box"><div class="fb-label"><i class="fas fa-sigma"></i> General Fourier Series</div>
+        <div class="formula-body">\\(\\displaystyle f(x) = \\frac{a_0}{2} + \\sum_{n=1}^{\\infty}\\!\\left[a_n\\cos\\frac{n\\pi x}{${Ltex}} + b_n\\sin\\frac{n\\pi x}{${Ltex}}\\right]\\)</div></div>
+    </div>`;
+  }
+  if(s===1){
+    /* Always ask student — even for odd functions so they discover a0=0 themselves */
+    const symHint=sym.ev
+      ?`<div class="sub-line">f(x) is even &rarr; use \\(a_0=\\dfrac{2}{${Ltex}}\\displaystyle\\int_0^{${bfmt}}(${fStr})\\,dx\\)</div>`
+      :sym.od
+      ?`<div class="sub-line">Hint: f(x) is odd on a symmetric interval — what is \\(\\int_{${afmt}}^{${bfmt}} f(x)\\,dx\\) ?</div>`
+      :'';
+    return `<div class="step-card"><div class="step-tag">Step 2 of 6</div><h4>Compute a₀ — Constant Term</h4>
+      <div class="formula-box"><div class="fb-label"><i class="fas fa-book-open"></i> Formula (with your values substituted)</div>
+        <div class="formula-body">\\(\\displaystyle a_0 = \\frac{1}{${Ltex}}\\int_{${afmt}}^{${bfmt}}(${fStr})\\,dx\\)
+          ${symHint}</div></div>
+      <div class="answer-box"><div class="ab-label"><i class="fas fa-pencil-alt"></i> Your Answer</div>
+        <div class="expl">Evaluate the integral and enter the value of a₀.<br>Use <code>pi</code> for π and <code>n</code> if needed. E.g. <code>4*pi^2/3</code> or <code>0</code>.</div>
+        <div class="answer-row"><span class="ans-prefix">a₀ =</span>
+          <input class="ans-input" id="ans_a0" placeholder="e.g.  4*pi^2/3  or  0">
+          <button class="btn btn-verify" onclick="verifyA0()"><i class="fas fa-check"></i> Verify</button>
+        </div>
+        <div class="verify-result" id="vr_a0"></div></div>
+    </div>`;
+  }
+  if(s===2){
+    const symHint=sym.ev
+      ?`<div class="sub-line">f(x) is even &rarr; use \\(a_n=\\dfrac{2}{${Ltex}}\\displaystyle\\int_0^{${bfmt}}(${fStr})\\cos\\dfrac{n\\pi x}{${Ltex}}\\,dx\\)</div>`
+      :sym.od
+      ?`<div class="sub-line">Hint: f(x) is odd, cos is even — their product is odd on a symmetric interval.</div>`
+      :'';
+    return `<div class="step-card"><div class="step-tag">Step 3 of 6</div><h4>Compute aₙ — Cosine Coefficients</h4>
+      <div class="formula-box"><div class="fb-label"><i class="fas fa-book-open"></i> Formula (with your values substituted)</div>
+        <div class="formula-body">\\(\\displaystyle a_n = \\frac{1}{${Ltex}}\\int_{${afmt}}^{${bfmt}}(${fStr})\\cos\\frac{n\\pi x}{${Ltex}}\\,dx\\)
+          ${symHint}</div></div>
+      <div class="answer-box"><div class="ab-label"><i class="fas fa-pencil-alt"></i> Your Answer</div>
+        <div class="expl">Enter aₙ as a formula in <b>n</b> and/or <b>pi</b>. The verifier checks your formula at multiple values of n automatically.</div>
+        <div class="answer-row"><span class="ans-prefix">aₙ =</span>
+          <input class="ans-input" id="ans_an" placeholder="e.g.  -4*(-1)^n/n^2  or  0">
+          <button class="btn btn-verify" onclick="verifyAn()"><i class="fas fa-check"></i> Verify</button>
+        </div>
+        <div class="ans-hint">e.g. <code>-4*(-1)^n/n^2</code> &nbsp;or&nbsp; <code>2*pi/n</code> &nbsp;or&nbsp; <code>(-1)^(n+1)*4/(n^2*pi)</code> &nbsp;or&nbsp; <code>0</code></div>
+        <div class="verify-result" id="vr_an"></div></div>
+    </div>`;
+  }
+  if(s===3){
+    const symHint=sym.od
+      ?`<div class="sub-line">f(x) is odd &rarr; use \\(b_n=\\dfrac{2}{${Ltex}}\\displaystyle\\int_0^{${bfmt}}(${fStr})\\sin\\dfrac{n\\pi x}{${Ltex}}\\,dx\\)</div>`
+      :sym.ev
+      ?`<div class="sub-line">Hint: f(x) is even, sin is odd — their product is odd on a symmetric interval.</div>`
+      :'';
+    return `<div class="step-card"><div class="step-tag">Step 4 of 6</div><h4>Compute bₙ — Sine Coefficients</h4>
+      <div class="formula-box"><div class="fb-label"><i class="fas fa-book-open"></i> Formula (with your values substituted)</div>
+        <div class="formula-body">\\(\\displaystyle b_n = \\frac{1}{${Ltex}}\\int_{${afmt}}^{${bfmt}}(${fStr})\\sin\\frac{n\\pi x}{${Ltex}}\\,dx\\)
+          ${symHint}</div></div>
+      <div class="answer-box"><div class="ab-label"><i class="fas fa-pencil-alt"></i> Your Answer</div>
+        <div class="expl">Enter bₙ as a formula in <b>n</b> and/or <b>pi</b>. The verifier checks your formula at multiple values of n automatically.</div>
+        <div class="answer-row"><span class="ans-prefix">bₙ =</span>
+          <input class="ans-input" id="ans_bn" placeholder="e.g.  2*(-1)^(n+1)/n  or  0">
+          <button class="btn btn-verify" onclick="verifyBn()"><i class="fas fa-check"></i> Verify</button>
+        </div>
+        <div class="ans-hint">e.g. <code>2*(-1)^(n+1)/n</code> &nbsp;or&nbsp; <code>4*pi/n^2</code> &nbsp;or&nbsp; <code>12/(n^3*pi^3) - 2/(n*pi)</code> &nbsp;or&nbsp; <code>0</code></div>
+        <div class="verify-result" id="vr_bn"></div></div>
+    </div>`;
+  }
+  if(s===4){
+    return `<div class="step-card"><div class="step-tag">Step 5 of 6</div><h4>Final Fourier Series</h4>
+      <div class="expl">Complete derivation and Fourier series for your function.</div>
+      ${buildFinalSeries()}</div>`;
+  }
+  if(s===5){
+    return `<div class="step-card"><div class="step-tag">Step 6 of 6</div><h4>Graphical Representation</h4>
+      <div class="expl">The interactive graph compares <b>f(x)</b> with its Fourier approximation.<br>
+        Click <b>Show Graph</b> below, then use the slider to add more terms and watch convergence.</div>
+      <div class="expl" style="color:var(--green);margin-top:4px;"><i class="fas fa-check-circle"></i>&nbsp; All steps complete!</div>
+    </div>`;
+  }
+  return '';
+}
+
+/* ─── NICE SYMBOLIC HELPERS ─── */
+function nicePiFrac(v){
+  /* Returns LaTeX for a number that is a fraction of pi, pi^2, or an integer/simple fraction.
+     Always tries pi-based representations first. */
+  if(Math.abs(v)<1e-8) return '0';
+  // Integer
+  for(let k=1;k<=30;k++){
+    if(Math.abs(v-k)<0.003) return `${k}`;
+    if(Math.abs(v+k)<0.003) return `-${k}`;
+  }
+  // Simple fractions k/m
+  for(let k=1;k<=20;k++) for(let m=2;m<=12;m++){
+    if(Math.abs(v-k/m)<0.003) return `\\frac{${k}}{${m}}`;
+    if(Math.abs(v+k/m)<0.003) return `-\\frac{${k}}{${m}}`;
+  }
+  // k*pi
+  const piv=v/Math.PI;
+  for(let k=1;k<=12;k++){
+    if(Math.abs(piv-k)<0.003)   return k===1?'\\pi':`${k}\\pi`;
+    if(Math.abs(piv+k)<0.003)   return k===1?'-\\pi':`-${k}\\pi`;
+    if(Math.abs(piv-k/2)<0.003) return k===1?`\\frac{\\pi}{2}`:`\\frac{${k}\\pi}{2}`;
+    if(Math.abs(piv+k/2)<0.003) return k===1?`-\\frac{\\pi}{2}`:`-\\frac{${k}\\pi}{2}`;
+    for(let d=2;d<=8;d++){
+      if(Math.abs(piv-k/d)<0.003) return `\\frac{${k}\\pi}{${d}}`;
+      if(Math.abs(piv+k/d)<0.003) return `-\\frac{${k}\\pi}{${d}}`;
+    }
+  }
+  // k*pi^2
+  const pi2v=v/(Math.PI*Math.PI);
+  for(let k=1;k<=8;k++){
+    if(Math.abs(pi2v-k)<0.003)   return k===1?'\\pi^2':`${k}\\pi^2`;
+    if(Math.abs(pi2v+k)<0.003)   return k===1?'-\\pi^2':`-${k}\\pi^2`;
+    for(let d=2;d<=12;d++){
+      if(Math.abs(pi2v-k/d)<0.003) return `\\frac{${k===1?'':k}\\pi^2}{${d}}`;
+      if(Math.abs(pi2v+k/d)<0.003) return `-\\frac{${k===1?'':k}\\pi^2}{${d}}`;
+    }
+  }
+  // k/pi
+  const invpiv=v*Math.PI;
+  for(let k=1;k<=12;k++){
+    if(Math.abs(invpiv-k)<0.003)   return `\\frac{${k}}{\\pi}`;
+    if(Math.abs(invpiv+k)<0.003)   return `-\\frac{${k}}{\\pi}`;
+    for(let d=2;d<=6;d++){
+      if(Math.abs(invpiv-k/d)<0.003) return `\\frac{${k}}{${d}\\pi}`;
+      if(Math.abs(invpiv+k/d)<0.003) return `-\\frac{${k}}{${d}\\pi}`;
+    }
+  }
+  // k/pi^2
+  const invpi2v=v*Math.PI*Math.PI;
+  for(let k=1;k<=12;k++){
+    if(Math.abs(invpi2v-k)<0.003)   return `\\frac{${k}}{\\pi^2}`;
+    if(Math.abs(invpi2v+k)<0.003)   return `-\\frac{${k}}{\\pi^2}`;
+  }
+  return parseFloat(v.toFixed(5)).toString();
+}
+
+/* Detect pattern from coefficient array — always symbolic */
+function detectPatternTex(arr){
+  if(!arr||arr.slice(0,5).every(v=>Math.abs(v)<1e-7)) return '0';
+  const tol=n=>0.025*(Math.abs(n)||1)+0.002;
+  const [a1,a2,a3,a4,a5]=arr;
+
+  // Test a candidate formula f(n) against arr
+  function testFormula(fn){
+    for(let n=1;n<=5;n++){
+      try{
+        const got=fn(n), exp=arr[n-1];
+        if(isNaN(got)||!isFinite(got)||Math.abs(got-exp)>tol(exp)) return false;
+      }catch(e){return false;}
+    }
+    return true;
+  }
+
+  // C*(-1)^n / n^2
+  const C_a = -a1; // n=1: C*(-1)/1 => -C
+  if(Math.abs(C_a)>1e-7 && testFormula(n=>C_a*Math.pow(-1,n)/(n*n))){
+    return `\\dfrac{${nicePiFrac(C_a)}(-1)^{n}}{n^2}`;
+  }
+  // C*(-1)^(n+1) / n
+  const C_b = a1;
+  if(Math.abs(C_b)>1e-7 && testFormula(n=>C_b*Math.pow(-1,n+1)/n)){
+    return `\\dfrac{${nicePiFrac(C_b)}(-1)^{n+1}}{n}`;
+  }
+  // C*(-1)^n / n
+  const C_c = -a1;
+  if(Math.abs(C_c)>1e-7 && testFormula(n=>C_c*Math.pow(-1,n)/n)){
+    return `\\dfrac{${nicePiFrac(C_c)}(-1)^{n}}{n}`;
+  }
+  // C / n^2
+  if(Math.abs(a1)>1e-7 && testFormula(n=>a1/(n*n))){
+    return `\\dfrac{${nicePiFrac(a1)}}{n^2}`;
+  }
+  // C / n
+  if(Math.abs(a1)>1e-7 && testFormula(n=>a1/n)){
+    return `\\dfrac{${nicePiFrac(a1)}}{n}`;
+  }
+  // C*(-1)^n / n^3
+  const C_d = -a1;
+  if(Math.abs(C_d)>1e-7 && testFormula(n=>C_d*Math.pow(-1,n)/(n*n*n))){
+    return `\\dfrac{${nicePiFrac(C_d)}(-1)^{n}}{n^3}`;
+  }
+  // C*(-1)^(n+1) / n^3
+  const C_e = a1;
+  if(Math.abs(C_e)>1e-7 && testFormula(n=>C_e*Math.pow(-1,n+1)/(n*n*n))){
+    return `\\dfrac{${nicePiFrac(C_e)}(-1)^{n+1}}{n^3}`;
+  }
+  // C / n^3
+  if(Math.abs(a1)>1e-7 && testFormula(n=>a1/(n*n*n))){
+    return `\\dfrac{${nicePiFrac(a1)}}{n^3}`;
+  }
+
+  // SUM of two terms: A/n + B/n^3  (e.g. x^3 series)
+  // a_n = A/n + B/n^3  => a1=A+B, a2=A/2+B/8, a3=A/3+B/27
+  // Solve: A+B=a1, A/2+B/8=a2  => A=a1-B, (a1-B)/2+B/8=a2 => a1/2-B/2+B/8=a2 => a1/2-3B/8=a2 => B=(a1/2-a2)*8/3
+  {
+    const B=((a1/2)-a2)*(8/3), A=a1-B;
+    if(Math.abs(A)>1e-6||Math.abs(B)>1e-6){
+      if(testFormula(n=>A/n+B/(n*n*n))){
+        const Atex=nicePiFrac(A), Btex=nicePiFrac(B);
+        const part1=Math.abs(A)>1e-7?`\\dfrac{${Atex}}{n}`:'';
+        const sign=B>=0?'+':'-';
+        const part2=Math.abs(B)>1e-7?`${part1?sign+' ':''}\\dfrac{${nicePiFrac(Math.abs(B))}}{n^3}`:'';
+        return part1+part2 || '0';
+      }
+    }
+  }
+  // SUM: A*(-1)^(n+1)/n + B*(-1)^(n+1)/n^3
+  {
+    const B2=((a1/2)-a2)*(8/3), A2=a1-B2;
+    if(testFormula(n=>A2*Math.pow(-1,n+1)/n+B2*Math.pow(-1,n+1)/(n*n*n))){
+      const sign=B2>=0?'+':'-';
+      const part1=Math.abs(A2)>1e-7?`\\dfrac{${nicePiFrac(A2)}(-1)^{n+1}}{n}`:'';
+      const part2=Math.abs(B2)>1e-7?`${sign}\\dfrac{${nicePiFrac(Math.abs(B2))}(-1)^{n+1}}{n^3}`:'';
+      if(part1||part2) return part1+' '+part2;
+    }
+  }
+
+  // Fallback: show as symbolic sum of known pi-fractions at n=1,2,3
+  return `${nicePiFrac(a1)}\\text{(n=1)},\\;${nicePiFrac(a2)}\\text{(n=2)},\\;${nicePiFrac(a3)}\\text{(n=3)},\\;\\ldots`;
+}
+
+function buildFinalSeries(){
+  const {fStr,afmt,bfmt,Ltex,a0_v,an,bn,sym}=C;
+
+  const anPat = detectPatternTex(an);
+  const bnPat = detectPatternTex(bn);
+  const hasA0 = Math.abs(a0_v)>1e-7;
+  const hasAn = anPat!=='0' && Math.abs(an[0])>1e-7;
+  const hasBn = bnPat!=='0' && Math.abs(bn[0])>1e-7;
+
+  const a0halfTex = nicePiFrac(a0_v/2);
+
+  // Build sum term
+  let sumTex='';
+  if(hasAn&&hasBn) sumTex=`\\left[${anPat}\\cos\\frac{n\\pi x}{${Ltex}}+${bnPat}\\sin\\frac{n\\pi x}{${Ltex}}\\right]`;
+  else if(hasAn)   sumTex=`${anPat}\\cos\\frac{n\\pi x}{${Ltex}}`;
+  else if(hasBn)   sumTex=`${bnPat}\\sin\\frac{n\\pi x}{${Ltex}}`;
+
+  // Build full series RHS — use a0/2 + Σ[...] form cleanly
+  let fullTex = hasA0 ? a0halfTex : '';
+  if(sumTex) fullTex += (fullTex ? ' + ' : '') + `\\sum_{n=1}^{\\infty}${sumTex}`;
+  if(!fullTex) fullTex='0';
+
+  return `<div class="series-block"><div class="sb-label"><i class="fas fa-stream"></i>&nbsp; Derivation &amp; Final Series</div>
+    <div class="deriv-line">\\(\\displaystyle a_0 = \\frac{1}{${Ltex}}\\int_{${afmt}}^{${bfmt}}(${fStr})\\,dx${sym.ev?` = \\frac{2}{${Ltex}}\\int_0^{${bfmt}}(${fStr})\\,dx`:''}\\quad\\Rightarrow\\quad a_0 = ${nicePiFrac(a0_v)}\\)</div>
+    ${hasA0?`<div class="deriv-line">\\(\\dfrac{a_0}{2} = ${a0halfTex}\\)</div>`:'<div class="deriv-line">\\(a_0 = 0\\)</div>'}
+    ${hasAn
+      ?`<div class="deriv-line">\\(\\displaystyle a_n = \\frac{1}{${Ltex}}\\int_{${afmt}}^{${bfmt}}(${fStr})\\cos\\frac{n\\pi x}{${Ltex}}\\,dx${sym.ev?` = \\frac{2}{${Ltex}}\\int_0^{${bfmt}}(${fStr})\\cos\\frac{n\\pi x}{${Ltex}}\\,dx`:''}\\quad\\Rightarrow\\quad a_n = ${anPat}\\)</div>`
+      :`<div class="deriv-line">\\(a_n = 0\\)</div>`}
+    ${hasBn
+      ?`<div class="deriv-line">\\(\\displaystyle b_n = \\frac{1}{${Ltex}}\\int_{${afmt}}^{${bfmt}}(${fStr})\\sin\\frac{n\\pi x}{${Ltex}}\\,dx${sym.od?` = \\frac{2}{${Ltex}}\\int_0^{${bfmt}}(${fStr})\\sin\\frac{n\\pi x}{${Ltex}}\\,dx`:''}\\quad\\Rightarrow\\quad b_n = ${bnPat}\\)</div>`
+      :`<div class="deriv-line">\\(b_n = 0\\)</div>`}
+    <div class="series-final"><div class="sf-label">Fourier Series</div>
+      \\[f(x) = ${fullTex}, \\quad ${afmt} < x < ${bfmt}\\]</div>
+  </div>`;
+}
+
+function parseUser(str,nVal){
+  if(!str)return NaN;
+  try{
+    let s=str.replace(/\u03c0/g,'pi').trim();
+    const result=math.evaluate(s,{n:nVal,pi:Math.PI});
+    return typeof result==='number'?result:NaN;
+  }catch(e){return NaN;}
+}
+function showVR(id,ok,tex){
+  const el=document.getElementById(id); el.style.display='block';
+  if(ok){el.className='verify-result correct';el.innerHTML=`<span class="vr-icon">✅</span> <b>Correct!</b> Well done.`;}
+  else{el.className='verify-result wrong';el.innerHTML=`<span class="vr-icon">❌</span> <b>Incorrect.</b> Correct answer:<div class="ca-val">${tex}</div>`;setTimeout(()=>ts(el),60);}
+}
+function verifyA0(){
+  const raw=document.getElementById('ans_a0').value.trim(); if(!raw)return;
+  const uv=parseUser(raw,1);
+  const ok=!isNaN(uv)&&Math.abs(uv-C.a0_v)<0.05*(Math.abs(C.a0_v)||1)+0.002;
+  showVR('vr_a0',ok,`\\(a_0 = ${nicePiFrac(C.a0_v)}\\)`);
+}
+function verifyAn(){
+  const raw=document.getElementById('ans_an').value.trim(); if(!raw)return;
+  let ok=true;
+  for(let n=1;n<=5;n++){const uv=parseUser(raw,n),ex=C.an[n-1];if(isNaN(uv)||Math.abs(uv-ex)>0.05*(Math.abs(ex)||1)+0.002){ok=false;break;}}
+  showVR('vr_an',ok,`\\(a_n = ${detectPatternTex(C.an)}\\)`);
+}
+function verifyBn(){
+  const raw=document.getElementById('ans_bn').value.trim(); if(!raw)return;
+  let ok=true;
+  for(let n=1;n<=5;n++){const uv=parseUser(raw,n),ex=C.bn[n-1];if(isNaN(uv)||Math.abs(uv-ex)>0.05*(Math.abs(ex)||1)+0.002){ok=false;break;}}
+  showVR('vr_bn',ok,`\\(b_n = ${detectPatternTex(C.bn)}\\)`);
+}
+function resetAll(){
+  document.getElementById('stepArea').style.display='none';
+  document.getElementById('graphSection').style.display='none';
+  document.getElementById('errorMsg').style.display='none';
+  if(chartInst){chartInst.destroy();chartInst=null;}
+  currentStep=0;C={};
+  const nb=document.getElementById('btnNext');
+  nb.innerHTML='<i class="fas fa-arrow-right"></i> Next Step';nb.onclick=nextStep;
+}
+
+function nextStep(){if(currentStep<TOTAL_STEPS-1){currentStep++;renderProg();renderStep();}}
+function prevStep(){if(currentStep>0){currentStep--;renderProg();renderStep();}}
+function showGraph(){
+  const gs=document.getElementById('graphSection'); gs.style.display='block';
+  gs.scrollIntoView({behavior:'smooth'});
+  drawGraph(+document.getElementById('termsRange').value);
+  const nb=document.getElementById('btnNext');
+  nb.innerHTML='<i class="fas fa-sync-alt"></i> Redraw Graph';
+  nb.onclick=()=>drawGraph(+document.getElementById('termsRange').value);
+}
+function updateTerms(v){document.getElementById('termsVal').textContent=v;drawGraph(+v);}
+function drawGraph(N){
+  const {exprC,a,b,L,a0_v,an,bn}=C;
+  const pts=400,rng=b-a,lbl=[],orig=[],apx=[];
+  for(let i=0;i<=pts;i++){
+    const x=a+(i/pts)*rng; lbl.push(x.toFixed(3));
+    let y; try{y=evalF(exprC,x);}catch(e){y=0;}
+    orig.push(isFinite(y)?y:null);
+    let s=a0_v/2;
+    for(let n=1;n<=Math.min(N,an.length);n++){s+=an[n-1]*Math.cos(n*PI*x/L);s+=bn[n-1]*Math.sin(n*PI*x/L);}
+    apx.push(isFinite(s)?s:null);
+  }
+  const ctx=document.getElementById('fourierChart').getContext('2d');
+  if(chartInst)chartInst.destroy();
+  chartInst=new Chart(ctx,{type:'line',data:{labels:lbl,datasets:[
+    {label:'f(x)',data:orig,borderColor:'#e67e22',backgroundColor:'rgba(230,126,34,.08)',borderWidth:2.5,pointRadius:0,tension:.3,spanGaps:false},
+    {label:`Fourier (N=${N})`,data:apx,borderColor:'#2e86c1',backgroundColor:'rgba(46,134,193,.07)',borderWidth:2,pointRadius:0,borderDash:[7,4],tension:.2,spanGaps:false}
+  ]},options:{responsive:true,
+    plugins:{legend:{labels:{color:'#1e2d45',font:{family:'DM Sans',size:13}}},
+      tooltip:{mode:'index',intersect:false,backgroundColor:'#fff',titleColor:'#1a2456',bodyColor:'#5a6a85',borderColor:'#cdd5e8',borderWidth:1}},
+    scales:{
+      x:{ticks:{color:'#5a6a85',maxTicksLimit:12,font:{size:11}},grid:{color:'rgba(26,36,86,.06)'}},
+      y:{ticks:{color:'#5a6a85',font:{size:11}},grid:{color:'rgba(26,36,86,.08)'}}
+    },animation:{duration:300}}});
+}
+</script>
+</body>
+</html>

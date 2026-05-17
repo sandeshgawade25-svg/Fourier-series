@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Pre Test – Fourier Series Virtual Lab</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+<style>
+:root{--bg:#f0f4ff;--surface:#fff;--surface2:#e8edf8;--navy:#1a2456;--mid:#2e4db3;--accent:#c0392b;--gold:#b06c0a;--green:#1a7a40;--text:#1e2d45;--muted:#5a6a85;--border:#cdd5e8;}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;}
+header{background:var(--surface);border-bottom:3px solid var(--accent);padding:14px 36px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:99;box-shadow:0 2px 12px rgba(26,36,86,.09);}
+.logo-row{display:flex;align-items:center;gap:14px;}
+.logo-badge{width:46px;height:46px;background:var(--surface);border-radius:9px;border:1px solid var(--border);display:grid;place-items:center;overflow:hidden;}
+.logo-badge img{width:100%;height:100%;object-fit:contain;}
+.logo-text .l1{font-family:'Playfair Display',serif;font-size:13px;color:var(--navy);font-weight:700;}
+.logo-text .l2{font-size:10px;color:var(--muted);}
+.back-btn{display:flex;align-items:center;gap:8px;background:rgba(192,57,43,.07);border:1.5px solid rgba(192,57,43,.28);color:var(--accent);padding:8px 16px;border-radius:50px;text-decoration:none;font-size:13px;transition:.2s;}
+.back-btn:hover{background:rgba(192,57,43,.15);}
+.page{max-width:900px;margin:0 auto;padding:44px 28px 70px;}
+.page-title{font-family:'Playfair Display',serif;font-size:38px;color:var(--navy);margin-bottom:6px;}
+.page-title span{color:var(--accent);}
+.divider{width:60px;height:3px;background:var(--accent);border-radius:3px;margin-bottom:10px;}
+.subtitle{color:var(--muted);font-size:14px;margin-bottom:34px;}
+.section-label{font-size:11px;color:var(--gold);text-transform:uppercase;letter-spacing:1.2px;font-weight:700;margin:28px 0 12px;display:flex;align-items:center;gap:10px;}
+.section-label::after{content:'';flex:1;height:1.5px;background:rgba(176,108,10,.25);}
+.q-card{background:var(--surface);border:1.5px solid var(--border);border-radius:14px;padding:20px 24px;margin-bottom:12px;box-shadow:0 2px 6px rgba(26,36,86,.05);}
+.q-text{font-size:15px;color:var(--text);margin-bottom:13px;line-height:1.9;}
+.q-text .qnum{color:var(--navy);font-weight:700;margin-right:5px;}
+.option{display:flex;align-items:flex-start;gap:11px;padding:9px 13px;border-radius:8px;margin-bottom:7px;cursor:pointer;border:1.5px solid var(--border);transition:.2s;background:var(--surface2);}
+.option:hover{background:#dde4f5;border-color:rgba(192,57,43,.3);}
+.option input{accent-color:var(--accent);width:16px;height:16px;flex-shrink:0;margin-top:3px;}
+.option label{cursor:pointer;font-size:14px;color:var(--text);line-height:1.8;}
+.option.correct{background:rgba(26,122,64,.1);border-color:var(--green)!important;}
+.option.correct label{color:var(--green);font-weight:500;}
+.option.wrong{background:rgba(192,57,43,.08);border-color:var(--accent)!important;}
+.option.wrong label{color:var(--accent);}
+.submit-row{text-align:center;margin-top:34px;}
+.btn-submit{background:var(--accent);color:#fff;border:none;padding:13px 44px;border-radius:10px;font-size:16px;font-family:'DM Sans',sans-serif;font-weight:500;cursor:pointer;transition:.2s;display:inline-flex;align-items:center;gap:10px;}
+.btn-submit:hover{background:#a93226;}
+.result-panel{display:none;margin-top:26px;border-radius:16px;padding:30px;text-align:center;background:rgba(26,122,64,.07);border:1.5px solid rgba(26,122,64,.28);}
+.result-panel .score{font-family:'Playfair Display',serif;font-size:58px;color:var(--green);line-height:1;}
+.result-panel .out-of{font-size:19px;color:var(--muted);margin-bottom:10px;}
+.result-panel .verdict{font-size:17px;color:var(--navy);font-weight:500;}
+footer{text-align:center;padding:22px;font-size:12px;color:var(--muted);border-top:1.5px solid var(--border);}
+footer span{color:var(--accent);font-weight:500;}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo-row">
+    <div class="logo-badge"><img src="https://raw.githubusercontent.com/dineshkute90/virtual_lab_LAUC/main/pccoe.png" alt="PCOE" onerror="this.src='https://via.placeholder.com/46x46/1a2456/fff?text=P'"></div>
+    <div class="logo-text"><div class="l1">APPLIED SCIENCES &amp; HUMANITIES</div><div class="l2">Pimpri Chinchwad College of Engineering</div></div>
+  </div>
+  <a href="index.html" class="back-btn"><i class="fas fa-arrow-left"></i> Home</a>
+</header>
+<div class="page">
+  <div class="page-title">Integration <span>Pre Test</span></div>
+  <div class="divider"></div>
+  <p class="subtitle">20 questions — Take this before the experiment to assess your existing knowledge.</p>
+
+  <div class="section-label">Definite Integrals — Basics</div>
+  <div class="q-card"><div class="q-text"><span class="qnum">Q1.</span>\(\displaystyle\int_0^{\pi}\sin x\,dx\)</div>
+    <div class="option"><input type="radio" name="q1" id="q1a"><label for="q1a">\(1\)</label></div>
+    <div class="option"><input type="radio" name="q1" id="q1b"><label for="q1b">\(-1\)</label></div>
+    <div class="option"><input type="radio" name="q1" id="q1c"><label for="q1c">\(2\)</label></div>
+    <div class="option"><input type="radio" name="q1" id="q1d"><label for="q1d">\(-2\)</label></div></div>
+  <div class="q-card"><div class="q-text"><span class="qnum">Q2.</span>\(\displaystyle\int_{-\pi}^{\pi}x^2\,dx\)</div>
+    <div class="option"><input type="radio" name="q2" id="q2a"><label for="q2a">\(\dfrac{2\pi^3}{3}\)</label></div>
+    <div class="option"><input type="radio" name="q2" id="q2b"><label for="q2b">\(\pi^3\)</label></div>
+    <div class="option"><input type="radio" name="q2" id="q2c"><label for="q2c">\(\dfrac{\pi^3}{3}\)</label></div>
+    <div class="option"><input type="radio" name="q2" id="q2d"><label for="q2d">\(2\pi^2\)</label></div></div>
+  <div class="q-card"><div class="q-text"><span class="qnum">Q3.</span>\(\displaystyle\int_0^{2\pi}\cos 3x\,dx\)</div>
+    <div class="option"><input type="radio" name="q3" id="q3a"><label for="q3a">\(\pi/2\)</label></div>
+    <div class="option"><input type="radio" name="q3" id="q3b"><label for="q3b">\(\pi\)</label></div>
+    <div class="option"><input type="radio" name="q3" id="q3c"><label for="q3c">\(0\)</label></div>
+    <div class="option"><input type="radio" name="q3" id="q3d"><label for="q3d">\(1\)</label></div></div>
+
+  <div class="section-label">Integration By Parts</div>
+  <div class="q-card"><div class="q-text"><span class="qnum">Q4.</span>\(\displaystyle\int x\cos x\,dx\)</div>
+    <div class="option"><input type="radio" name="q4" id="q4a"><label for="q4a">\(x\sin x+\cos x+C\)</label></div>
+    <div class="option"><input type="radio" name="q4" id="q4b"><label for="q4b">\(x\cos x-\sin x+C\)</label></div>
+    <div class="option"><input type="radio" name="q4" id="q4c"><label for="q4c">\(\sin x+C\)</label></div>
+    <div class="option"><input type="radio" name="q4" id="q4d"><label for="q4d">\(\cos x+C\)</label></div></div>
+  <div class="q-card"><div class="q-text"><span class="qnum">Q5.</span>\(\displaystyle\int_0^{\pi}x\sin 2x\,dx\)</div>
+    <div class="option"><input type="radio" name="q5" id="q5a"><label for="q5a">\(-\pi/2\)</label></div>
+    <div class="option"><input type="radio" name="q5" id="q5b"><label for="q5b">\(\pi/4\)</label></div>
+    <div class="option"><input type="radio" name="q5" id="q5c"><label for="q5c">\(\pi^2/2\)</label></div>
+    <div class="option"><input type="radio" name="q5" id="q5d"><label for="q5d">\(\pi/2\)</label></div></div>
+  <div class="q-card"><div class="q-text"><span class="qnum">Q6.</span>\(\displaystyle\int x^2 e^x\,dx\)</div>
+    <div class="option"><input type="radio" name="q6" id="q6a"><label for="q6a">\(e^x(x^2+2x+2)+C\)</label></div>
+    <div class="option"><input type="radio" name="q6" id="q6b"><label for="q6b">\(e^x(x^2-2x+2)+C\)</label></div>
+    <div class="option"><input type="radio" name="q6" id="q6c"><label for="q6c">\(x^2e^x+C\)</label></div>
+    <div class="option"><input type="radio" name="q6" id="q6d"><label for="q6d">\(e^x(x^2-x+1)+C\)</label></div></div>
+
+  <div class="section-label">Trigonometric Integrals</div>
+  <div class="q-card"><div class="q-text"><span class="qnum">Q7.</span>\(\displaystyle\int_{-\pi}^{\pi}\sin 2x\cos 3x\,dx\)</div>
+    <div class="option"><input type="radio" name="q7" id="q7a"><label for="q7a">\(1\)</label></div>
+    <div class="option"><input type="radio" name="q7" id="q7b"><label for="q7b">\(\pi\)</label></div>
+    <div class="option"><input type="radio" name="q7" id="q7c"><label for="q7c">\(0\)</label></div>
+    <div class="option"><input type="radio" name="q7" id="q7d"><label for="q7d">\(2\)</label></div></div>
+  <div class="q-card"><div class="q-text"><span class="qnum">Q8.</span>For integers \(m\neq n\), evaluate \(\displaystyle\int_0^{2\pi}\cos mx\cos nx\,dx\)</div>
+    <div class="option"><input type="radio" name="q8" id="q8a"><label for="q8a">\(1\)</label></div>
+    <div class="option"><input type="radio" name="q8" id="q8b"><label for="q8b">\(\pi\)</label></div>
+    <div class="option"><input type="radio" name="q8" id="q8c"><label for="q8c">\(0\)</label></div>
+    <div class="option"><input type="radio" name="q8" id="q8d"><label for="q8d">\(2\)</label></div></div>
+  <div class="q-card"><div class="q-text"><span class="qnum">Q9.</span>\(\displaystyle\int_0^{\pi}\sin^2(4x)\,dx\)</div>
+    <div class="option"><input type="radio" name="q9" id="q9a"><label for="q9a">\(3\pi^2/2\)</label></div>
+    <div class="option"><input type="radio" name="q9" id="q9b"><label for="q9b">\(\pi/2\)</label></div>
+    <div class="option"><input type="radio" name="q9" id="q9c"><label for="q9c">\(\pi^2/2\)</label></div>
+    <div class="option"><input type="radio" name="q9" id="q9d"><label for="q9d">\(0\)</label></div></div>
+
+  <div class="section-label">Even and Odd Functions</div>
+  <div class="q-card"><div class="q-text"><span class="qnum">Q10.</span>Determine if \(f(x)=x^3+x\) is:</div>
+    <div class="option"><input type="radio" name="q10" id="q10a"><label for="q10a">Even</label></div>
+    <div class="option"><input type="radio" name="q10" id="q10b"><label for="q10b">Odd</label></div>
+    <div class="option"><input type="radio" name="q10" id="q10c"><label for="q10c">Neither</label></div>
+    <div class="option"><input type="radio" name="q10" id="q10d"><label for="q10d">None</label></div></div>
+  <div class="q-card"><div class="q-text"><span class="qnum">Q11.</span>Determine if \(g(x)=\cos x+x^2\) is:</div>
+    <div class="option"><input type="radio" name="q11" id="q11a"><label for="q11a">Even</label></div>
+    <div class="option"><input type="radio" name="q11" id="q11b"><label for="q11b">Odd</label></div>
+    <div class="option"><input type="radio" name="q11" id="q11c"><label for="q11c">Neither</label></div>
+    <div class="option"><input type="radio" name="q11" id="q11d"><label for="q11d">None</label></div></div>
+  <div class="q-card"><div class="q-text"><span class="qnum">Q12.</span>If \(f(x)\) is odd, then \(\displaystyle\int_{-a}^{a}f(x)\,dx =\)</div>
+    <div class="option"><input type="radio" name="q12" id="q12a"><label for="q12a">\(f(x)\)</label></div>
+    <div class="option"><input type="radio" name="q12" id="q12b"><label for="q12b">\(0\)</label></div>
+    <div class="option"><input type="radio" name="q12" id="q12c"><label for="q12c">\(-f(x)\)</label></div>
+    <div class="option"><input type="radio" name="q12" id="q12d"><label for="q12d">\(1\)</label></div></div>
+
+  <div class="section-label">Standard Integrals</div>
+  <div class="q-card"><div class="q-text"><span class="qnum">Q13.</span>\(\displaystyle\int\frac{dx}{x^2-1}\)</div>
+    <div class="option"><input type="radio" name="q13" id="q13a"><label for="q13a">\(\tan^{-1}x\)</label></div>
+    <div class="option"><input type="radio" name="q13" id="q13b"><label for="q13b">\(\ln|x^2-1|\)</label></div>
+    <div class="option"><input type="radio" name="q13" id="q13c"><label for="q13c">\(\frac{1}{2}\ln\left|\frac{x-1}{x+1}\right|+C\)</label></div>
+    <div class="option"><input type="radio" name="q13" id="q13d"><label for="q13d">\(\sec^{-1}x\)</label></div></div>
+  <div class="q-card"><div class="q-text"><span class="qnum">Q14.</span>\(\displaystyle\int\tan x\,dx\)</div>
+    <div class="option"><input type="radio" name="q14" id="q14a"><label for="q14a">\(\ln|\sec x|+C\)</label></div>
+    <div class="option"><input type="radio" name="q14" id="q14b"><label for="q14b">\(\sec x\)</label></div>
+    <div class="option"><input type="radio" name="q14" id="q14c"><label for="q14c">\(\cos x\)</label></div>
+    <div class="option"><input type="radio" name="q14" id="q14d"><label for="q14d">\(\sin x\)</label></div></div>
+  <div class="q-card"><div class="q-text"><span class="qnum">Q15.</span>\(\displaystyle\int\frac{dx}{\sqrt{1-x^2}}\)</div>
+    <div class="option"><input type="radio" name="q15" id="q15a"><label for="q15a">\(\cos^{-1}x\)</label></div>
+    <div class="option"><input type="radio" name="q15" id="q15b"><label for="q15b">\(\sin^{-1}x+C\)</label></div>
+    <div class="option"><input type="radio" name="q15" id="q15c"><label for="q15c">\(\tan^{-1}x\)</label></div>
+    <div class="option"><input type="radio" name="q15" id="q15d"><label for="q15d">\(\sec^{-1}x\)</label></div></div>
+  <div class="q-card"><div class="q-text"><span class="qnum">Q16.</span>\(\displaystyle\int x^2e^x\,dx\)</div>
+    <div class="option"><input type="radio" name="q16" id="q16a"><label for="q16a">\(xe^x\)</label></div>
+    <div class="option"><input type="radio" name="q16" id="q16b"><label for="q16b">\(e^x(x^2)\)</label></div>
+    <div class="option"><input type="radio" name="q16" id="q16c"><label for="q16c">\(e^x(x^2-2x+2)+C\)</label></div>
+    <div class="option"><input type="radio" name="q16" id="q16d"><label for="q16d">\(e^x+C\)</label></div></div>
+  <div class="q-card"><div class="q-text"><span class="qnum">Q17.</span>\(\displaystyle\int\frac{dx}{x\sqrt{x^2-1}}\)</div>
+    <div class="option"><input type="radio" name="q17" id="q17a"><label for="q17a">\(\tan^{-1}x\)</label></div>
+    <div class="option"><input type="radio" name="q17" id="q17b"><label for="q17b">\(\sec^{-1}x+C\)</label></div>
+    <div class="option"><input type="radio" name="q17" id="q17c"><label for="q17c">\(\sin^{-1}x\)</label></div>
+    <div class="option"><input type="radio" name="q17" id="q17d"><label for="q17d">\(\ln x\)</label></div></div>
+  <div class="q-card"><div class="q-text"><span class="qnum">Q18.</span>\(\displaystyle\int\sin^2 x\,dx\)</div>
+    <div class="option"><input type="radio" name="q18" id="q18a"><label for="q18a">\(\frac{x}{2}-\frac{\sin 2x}{4}+C\)</label></div>
+    <div class="option"><input type="radio" name="q18" id="q18b"><label for="q18b">\(\cos^2 x\)</label></div>
+    <div class="option"><input type="radio" name="q18" id="q18c"><label for="q18c">\(\tan x\)</label></div>
+    <div class="option"><input type="radio" name="q18" id="q18d"><label for="q18d">\(\sec x\)</label></div></div>
+  <div class="q-card"><div class="q-text"><span class="qnum">Q19.</span>\(\displaystyle\int\frac{dx}{x^2+2x+1}\)</div>
+    <div class="option"><input type="radio" name="q19" id="q19a"><label for="q19a">\(\ln x\)</label></div>
+    <div class="option"><input type="radio" name="q19" id="q19b"><label for="q19b">\(x^2\)</label></div>
+    <div class="option"><input type="radio" name="q19" id="q19c"><label for="q19c">\(-\dfrac{1}{x+1}+C\)</label></div>
+    <div class="option"><input type="radio" name="q19" id="q19d"><label for="q19d">\(\dfrac{1}{x}\)</label></div></div>
+  <div class="q-card"><div class="q-text"><span class="qnum">Q20.</span>\(\displaystyle\int\frac{e^x}{1+e^x}\,dx\)</div>
+    <div class="option"><input type="radio" name="q20" id="q20a"><label for="q20a">\(e^x\)</label></div>
+    <div class="option"><input type="radio" name="q20" id="q20b"><label for="q20b">\(\ln(1+e^x)+C\)</label></div>
+    <div class="option"><input type="radio" name="q20" id="q20c"><label for="q20c">\(1/e^x\)</label></div>
+    <div class="option"><input type="radio" name="q20" id="q20d"><label for="q20d">\(x\)</label></div></div>
+
+  <div class="submit-row">
+    <button class="btn-submit" onclick="submitTest()"><i class="fas fa-paper-plane"></i> Submit Test</button>
+  </div>
+  <div class="result-panel" id="resultPanel">
+    <div class="score" id="scoreNum">—</div>
+    <div class="out-of">out of 20</div>
+    <div class="verdict" id="verdict"></div>
+  </div>
+</div>
+<footer>Virtual Labs &copy; 2025 &nbsp;|&nbsp; <span>Pimpri Chinchwad College of Engineering</span></footer>
+<script>
+const answers={q1:'c',q2:'a',q3:'c',q4:'a',q5:'a',q6:'b',q7:'c',q8:'c',q9:'b',q10:'b',q11:'a',q12:'b',q13:'c',q14:'a',q15:'b',q16:'c',q17:'b',q18:'a',q19:'c',q20:'b'};
+function submitTest(){
+  let score=0;
+  for(const[q,correct]of Object.entries(answers)){
+    document.querySelectorAll(`input[name="${q}"]`).forEach(o=>{
+      const div=o.closest('.option'),sfx=o.id.replace(q,'');
+      if(sfx===correct){div.classList.add('correct');if(o.checked)score++;}
+      else if(o.checked)div.classList.add('wrong');
+      o.disabled=true;
+    });
+  }
+  document.getElementById('scoreNum').textContent=score;
+  document.getElementById('verdict').textContent=score>=16?'🎉 Excellent — Great integration skills!':score>=10?'👍 Good — Review some topics before the experiment.':'📖 Needs improvement — Brush up on integration first.';
+  const p=document.getElementById('resultPanel');p.style.display='block';p.scrollIntoView({behavior:'smooth'});
+}
+</script>
+</body>
+</html>

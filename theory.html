@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Theory – Fourier Series Virtual Lab</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+<style>
+:root{--bg:#f0f4ff;--surface:#ffffff;--surface2:#e8edf8;--navy:#1a2456;--mid:#2e4db3;--accent:#c0392b;--gold:#c47d0a;--green:#1e8449;--blue:#1a6bb5;--text:#1e2d45;--muted:#5a6a85;--border:#cdd5e8;}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;}
+header{background:var(--surface);border-bottom:3px solid var(--accent);padding:14px 36px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:99;box-shadow:0 2px 12px rgba(26,36,86,.09);}
+.logo-row{display:flex;align-items:center;gap:14px;}
+.logo-badge{width:46px;height:46px;background:var(--surface);border-radius:9px;border:1px solid var(--border);display:grid;place-items:center;overflow:hidden;}
+.logo-badge img{width:100%;height:100%;object-fit:contain;}
+.logo-text .l1{font-family:'Playfair Display',serif;font-size:13px;color:var(--navy);font-weight:700;}
+.logo-text .l2{font-size:10px;color:var(--muted);}
+.back-btn{display:flex;align-items:center;gap:8px;background:rgba(192,57,43,.07);border:1.5px solid rgba(192,57,43,.28);color:var(--accent);padding:8px 16px;border-radius:50px;text-decoration:none;font-size:13px;transition:.2s;}
+.back-btn:hover{background:rgba(192,57,43,.15);}
+.page{max-width:880px;margin:0 auto;padding:44px 28px 70px;}
+.page-title{font-family:'Playfair Display',serif;font-size:36px;color:var(--navy);margin-bottom:6px;}
+.page-title span{color:var(--accent);}
+.divider{width:60px;height:3px;background:var(--accent);border-radius:3px;margin-bottom:32px;}
+.prose{font-size:15.5px;line-height:1.95;color:#3a4a65;margin-bottom:18px;text-align:justify;}
+.prose b{color:var(--navy);}
+.sec-head{font-family:'Playfair Display',serif;font-size:21px;color:var(--navy);margin:34px 0 14px;padding-bottom:8px;border-bottom:2px solid var(--border);}
+.theory-card{background:var(--surface);border:1.5px solid var(--border);border-left:4px solid var(--mid);border-radius:12px;padding:22px 26px;margin-bottom:16px;box-shadow:0 2px 8px rgba(26,36,86,.05);}
+.tc-label{font-size:10px;color:var(--mid);text-transform:uppercase;letter-spacing:1px;margin-bottom:10px;font-weight:600;}
+.formula-center{text-align:center;font-size:16px;color:var(--text);line-height:2.4;padding:8px 0;}
+.info-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:16px 0;}
+@media(max-width:600px){.info-grid{grid-template-columns:1fr;}}
+.info-box{background:var(--surface2);border:1.5px solid var(--border);border-radius:10px;padding:16px 18px;}
+.info-box h4{color:var(--navy);font-size:14px;margin-bottom:8px;font-weight:600;}
+.info-box p{font-size:13.5px;color:#3a4a65;line-height:1.8;}
+footer{text-align:center;padding:22px;font-size:12px;color:var(--muted);border-top:1.5px solid var(--border);}
+footer span{color:var(--accent);font-weight:500;}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo-row">
+    <div class="logo-badge"><img src="https://raw.githubusercontent.com/dineshkute90/virtual_lab_LAUC/main/pccoe.png" alt="PCOE" onerror="this.src='https://via.placeholder.com/46x46/1a2456/fff?text=P'"></div>
+    <div class="logo-text"><div class="l1">APPLIED SCIENCES &amp; HUMANITIES</div><div class="l2">Pimpri Chinchwad College of Engineering</div></div>
+  </div>
+  <a href="index.html" class="back-btn"><i class="fas fa-arrow-left"></i> Home</a>
+</header>
+<div class="page">
+  <div class="page-title">Fourier Series <span>Theory</span></div>
+  <div class="divider"></div>
+  <p class="prose">A <b>Fourier series</b> is an expansion of a periodic function in terms of an infinite sum of sines and cosines. Any piecewise smooth periodic function can be expressed as a Fourier series using the orthogonality of sine and cosine functions.</p>
+
+  <div class="sec-head">General Fourier Series</div>
+  <div class="theory-card">
+    <div class="tc-label">General Form — period 2L</div>
+    <div class="formula-center">\[\displaystyle f(x) = \frac{a_0}{2} + \sum_{n=1}^{\infty}\left[a_n\cos\frac{n\pi x}{L} + b_n\sin\frac{n\pi x}{L}\right]\]</div>
+  </div>
+
+  <div class="sec-head">Fourier Coefficients</div>
+  <div class="theory-card">
+    <div class="tc-label">Integral Formulas</div>
+    <div class="formula-center">
+      \[\displaystyle a_0 = \frac{1}{L}\int_{a}^{b}f(x)\,dx\]
+      \[\displaystyle a_n = \frac{1}{L}\int_{a}^{b}f(x)\cos\frac{n\pi x}{L}\,dx\]
+      \[\displaystyle b_n = \frac{1}{L}\int_{a}^{b}f(x)\sin\frac{n\pi x}{L}\,dx\]
+    </div>
+  </div>
+
+  <div class="sec-head">Even and Odd Functions</div>
+  <div class="info-grid">
+    <div class="info-box">
+      <h4><i class="fas fa-balance-scale" style="color:var(--mid);margin-right:6px;"></i>Even — f(−x) = f(x)</h4>
+      <p>Only cosine terms; all \(b_n = 0\).<br><br>
+        \(a_0 = \dfrac{2}{L}\displaystyle\int_0^{L}f(x)\,dx\)<br><br>
+        \(a_n = \dfrac{2}{L}\displaystyle\int_0^{L}f(x)\cos\dfrac{n\pi x}{L}\,dx\)
+      </p>
+    </div>
+    <div class="info-box">
+      <h4><i class="fas fa-balance-scale-right" style="color:var(--mid);margin-right:6px;"></i>Odd — f(−x) = −f(x)</h4>
+      <p>Only sine terms; \(a_0=0\) and all \(a_n=0\).<br><br>
+        \(b_n = \dfrac{2}{L}\displaystyle\int_0^{L}f(x)\sin\dfrac{n\pi x}{L}\,dx\)
+      </p>
+    </div>
+  </div>
+
+  <div class="sec-head">Dirichlet's Conditions</div>
+  <div class="theory-card">
+    <div class="tc-label">Sufficient Conditions for Convergence</div>
+    <p style="color:#3a4a65;font-size:14.5px;line-height:2.1;">
+      1. f(x) is periodic with period 2L.<br>
+      2. f(x) is single-valued and bounded on [−L, L].<br>
+      3. f(x) has a finite number of maxima and minima in [−L, L].<br>
+      4. f(x) has a finite number of discontinuities in [−L, L].<br><br>
+      At a point of continuity the series converges to f(x). At a jump discontinuity, it converges to the average of the left and right limits.
+    </p>
+  </div>
+
+  <div class="sec-head">Parseval's Identity</div>
+  <div class="theory-card">
+    <div class="tc-label">Energy Relation</div>
+    <div class="formula-center">\[\displaystyle \frac{1}{L}\int_{a}^{b}[f(x)]^2\,dx = \frac{a_0^2}{2} + \sum_{n=1}^{\infty}(a_n^2 + b_n^2)\]</div>
+  </div>
+</div>
+<footer>Virtual Labs &copy; 2025 &nbsp;|&nbsp; <span>Pimpri Chinchwad College of Engineering</span></footer>
+</body>
+</html>
